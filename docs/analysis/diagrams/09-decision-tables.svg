@@ -1,0 +1,395 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="905" viewBox="0 0 1470 905" role="img">
+<title>Decision tables · Feasibility and approval</title><desc>Each reduced table maps all 16 original combinations to five rules with the same outcomes.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#405870"/></marker></defs>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="0" y="0" width="1470" height="905" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="54" y="50" font-size="30" text-anchor="start" font-weight="700" fill="#172c42">Decision tables · Feasibility and approval</text>
+<text x="55" y="82" font-size="16" text-anchor="start" font-weight="400" fill="#466079">Each reduced table maps all 16 original combinations to five rules with the same outcomes.</text>
+<text x="54" y="126" font-size="19" text-anchor="start" font-weight="700" fill="#172c42">Candidate feasibility · full rules</text>
+<rect x="54" y="142" width="661" height="25" rx="0" fill="#eef5f8" stroke="none" stroke-width="1.5"/>
+<polyline points="54,167 715,167" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="159" font-size="14" text-anchor="start" font-weight="700" fill="#172c42">Rule</text>
+<text x="155.5" y="159" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Room</text>
+<text x="223.5" y="159" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Staff</text>
+<text x="303.0" y="159" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Equipment</text>
+<text x="390.5" y="159" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Intervals</text>
+<text x="440" y="159" font-size="14" text-anchor="start" font-weight="700" fill="#172c42">Action</text>
+<rect x="54" y="167" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,192 715,192" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="184" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C01</text>
+<text x="155.5" y="184" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="223.5" y="184" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="303.0" y="184" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="390.5" y="184" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="440" y="184" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="192" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="54,217 715,217" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="209" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C02</text>
+<text x="155.5" y="209" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="223.5" y="209" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="303.0" y="209" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="390.5" y="209" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="440" y="209" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="217" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,242 715,242" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="234" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C03</text>
+<text x="155.5" y="234" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="223.5" y="234" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="303.0" y="234" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="390.5" y="234" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="440" y="234" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="242" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="54,267 715,267" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="259" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C04</text>
+<text x="155.5" y="259" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="223.5" y="259" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="303.0" y="259" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="390.5" y="259" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="440" y="259" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="267" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,292 715,292" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="284" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C05</text>
+<text x="155.5" y="284" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="223.5" y="284" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="284" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="390.5" y="284" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="440" y="284" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="292" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="54,317 715,317" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="309" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C06</text>
+<text x="155.5" y="309" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="223.5" y="309" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="309" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="390.5" y="309" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="440" y="309" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="317" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,342 715,342" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="334" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C07</text>
+<text x="155.5" y="334" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="223.5" y="334" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="334" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="390.5" y="334" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="440" y="334" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="342" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="54,367 715,367" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="359" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C08</text>
+<text x="155.5" y="359" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="223.5" y="359" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="359" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="390.5" y="359" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="440" y="359" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="367" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,392 715,392" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="384" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C09</text>
+<text x="155.5" y="384" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="384" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="303.0" y="384" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="390.5" y="384" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="440" y="384" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="392" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="54,417 715,417" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="409" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C10</text>
+<text x="155.5" y="409" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="409" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="303.0" y="409" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="390.5" y="409" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="440" y="409" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="417" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,442 715,442" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="434" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C11</text>
+<text x="155.5" y="434" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="434" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="303.0" y="434" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="390.5" y="434" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="440" y="434" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="442" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="54,467 715,467" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="459" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C12</text>
+<text x="155.5" y="459" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="459" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="303.0" y="459" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="390.5" y="459" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="440" y="459" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="467" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,492 715,492" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="484" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C13</text>
+<text x="155.5" y="484" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="484" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="484" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="390.5" y="484" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="440" y="484" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="492" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="54,517 715,517" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="509" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C14</text>
+<text x="155.5" y="509" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="509" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="509" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="390.5" y="509" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="440" y="509" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="517" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,542 715,542" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="534" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C15</text>
+<text x="155.5" y="534" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="534" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="534" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="390.5" y="534" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="440" y="534" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<rect x="54" y="542" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="54,567 715,567" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="559" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C16</text>
+<text x="155.5" y="559" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="559" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="559" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="390.5" y="559" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="440" y="559" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Rank</text>
+<text x="54" y="610" font-size="19" text-anchor="start" font-weight="700" fill="#172c42">Candidate feasibility · reduced rules</text>
+<rect x="54" y="626" width="661" height="25" rx="0" fill="#eef5f8" stroke="none" stroke-width="1.5"/>
+<polyline points="54,651 715,651" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="643" font-size="14" text-anchor="start" font-weight="700" fill="#172c42">Rule</text>
+<text x="155.5" y="643" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Room</text>
+<text x="223.5" y="643" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Staff</text>
+<text x="303.0" y="643" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Equipment</text>
+<text x="390.5" y="643" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Intervals</text>
+<text x="440" y="643" font-size="14" text-anchor="start" font-weight="700" fill="#172c42">Action</text>
+<text x="590" y="643" font-size="14" text-anchor="start" font-weight="700" fill="#172c42">Full rules covered</text>
+<rect x="54" y="651" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,676 715,676" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="668" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C-R1</text>
+<text x="155.5" y="668" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="223.5" y="668" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="303.0" y="668" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="390.5" y="668" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="440" y="668" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<text x="590" y="668" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C01–C08</text>
+<rect x="54" y="676" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="54,701 715,701" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="693" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C-R2</text>
+<text x="155.5" y="693" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="693" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="303.0" y="693" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="390.5" y="693" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="440" y="693" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<text x="590" y="693" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C09–C12</text>
+<rect x="54" y="701" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,726 715,726" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="718" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C-R3</text>
+<text x="155.5" y="718" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="718" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="718" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="390.5" y="718" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="440" y="718" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<text x="590" y="718" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C13–C14</text>
+<rect x="54" y="726" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="54,751 715,751" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="743" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C-R4</text>
+<text x="155.5" y="743" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="743" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="743" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="390.5" y="743" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="440" y="743" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Exclude and explain</text>
+<text x="590" y="743" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C15</text>
+<rect x="54" y="751" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="54,776 715,776" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="62" y="768" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C-R5</text>
+<text x="155.5" y="768" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="223.5" y="768" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="303.0" y="768" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="390.5" y="768" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="440" y="768" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Rank</text>
+<text x="590" y="768" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">C16</text>
+<text x="752" y="126" font-size="19" text-anchor="start" font-weight="700" fill="#172c42">Booking approval · full rules</text>
+<rect x="752" y="142" width="661" height="25" rx="0" fill="#eef5f8" stroke="none" stroke-width="1.5"/>
+<polyline points="752,167 1413,167" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="159" font-size="14" text-anchor="start" font-weight="700" fill="#172c42">Rule</text>
+<text x="853.5" y="159" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Auth</text>
+<text x="921.5" y="159" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Case</text>
+<text x="1001.0" y="159" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">State</text>
+<text x="1088.5" y="159" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Current</text>
+<text x="1138" y="159" font-size="14" text-anchor="start" font-weight="700" fill="#172c42">Action</text>
+<rect x="752" y="167" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,192 1413,192" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="184" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A01</text>
+<text x="853.5" y="184" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="921.5" y="184" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1001.0" y="184" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1088.5" y="184" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1138" y="184" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Deny</text>
+<rect x="752" y="192" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="752,217 1413,217" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="209" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A02</text>
+<text x="853.5" y="209" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="921.5" y="209" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1001.0" y="209" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1088.5" y="209" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1138" y="209" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Deny</text>
+<rect x="752" y="217" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,242 1413,242" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="234" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A03</text>
+<text x="853.5" y="234" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="921.5" y="234" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1001.0" y="234" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1088.5" y="234" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1138" y="234" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Deny</text>
+<rect x="752" y="242" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="752,267 1413,267" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="259" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A04</text>
+<text x="853.5" y="259" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="921.5" y="259" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1001.0" y="259" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1088.5" y="259" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1138" y="259" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Deny</text>
+<rect x="752" y="267" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,292 1413,292" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="284" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A05</text>
+<text x="853.5" y="284" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="921.5" y="284" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="284" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1088.5" y="284" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1138" y="284" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Deny</text>
+<rect x="752" y="292" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="752,317 1413,317" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="309" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A06</text>
+<text x="853.5" y="309" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="921.5" y="309" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="309" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1088.5" y="309" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1138" y="309" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Deny</text>
+<rect x="752" y="317" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,342 1413,342" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="334" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A07</text>
+<text x="853.5" y="334" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="921.5" y="334" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="334" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1088.5" y="334" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1138" y="334" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Deny</text>
+<rect x="752" y="342" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="752,367 1413,367" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="359" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A08</text>
+<text x="853.5" y="359" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="921.5" y="359" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="359" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1088.5" y="359" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1138" y="359" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Deny</text>
+<rect x="752" y="367" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,392 1413,392" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="384" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A09</text>
+<text x="853.5" y="384" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="384" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1001.0" y="384" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1088.5" y="384" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1138" y="384" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Case missing</text>
+<rect x="752" y="392" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="752,417 1413,417" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="409" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A10</text>
+<text x="853.5" y="409" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="409" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1001.0" y="409" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1088.5" y="409" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1138" y="409" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Case missing</text>
+<rect x="752" y="417" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,442 1413,442" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="434" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A11</text>
+<text x="853.5" y="434" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="434" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1001.0" y="434" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1088.5" y="434" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1138" y="434" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Case missing</text>
+<rect x="752" y="442" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="752,467 1413,467" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="459" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A12</text>
+<text x="853.5" y="459" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="459" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1001.0" y="459" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1088.5" y="459" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1138" y="459" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Case missing</text>
+<rect x="752" y="467" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,492 1413,492" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="484" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A13</text>
+<text x="853.5" y="484" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="484" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="484" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1088.5" y="484" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1138" y="484" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Invalid state</text>
+<rect x="752" y="492" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="752,517 1413,517" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="509" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A14</text>
+<text x="853.5" y="509" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="509" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="509" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1088.5" y="509" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1138" y="509" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Invalid state</text>
+<rect x="752" y="517" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,542 1413,542" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="534" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A15</text>
+<text x="853.5" y="534" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="534" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="534" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1088.5" y="534" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1138" y="534" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Stale or infeasible</text>
+<rect x="752" y="542" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="752,567 1413,567" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="559" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A16</text>
+<text x="853.5" y="559" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="559" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="559" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1088.5" y="559" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1138" y="559" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Attempt commit</text>
+<text x="752" y="610" font-size="19" text-anchor="start" font-weight="700" fill="#172c42">Booking approval · reduced rules</text>
+<rect x="752" y="626" width="661" height="25" rx="0" fill="#eef5f8" stroke="none" stroke-width="1.5"/>
+<polyline points="752,651 1413,651" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="643" font-size="14" text-anchor="start" font-weight="700" fill="#172c42">Rule</text>
+<text x="853.5" y="643" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Auth</text>
+<text x="921.5" y="643" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Case</text>
+<text x="1001.0" y="643" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">State</text>
+<text x="1088.5" y="643" font-size="14" text-anchor="middle" font-weight="700" fill="#172c42">Current</text>
+<text x="1138" y="643" font-size="14" text-anchor="start" font-weight="700" fill="#172c42">Action</text>
+<text x="1288" y="643" font-size="14" text-anchor="start" font-weight="700" fill="#172c42">Full rules covered</text>
+<rect x="752" y="651" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,676 1413,676" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="668" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A-R1</text>
+<text x="853.5" y="668" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="921.5" y="668" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="1001.0" y="668" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="1088.5" y="668" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="1138" y="668" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Deny</text>
+<text x="1288" y="668" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A01–A08</text>
+<rect x="752" y="676" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="752,701 1413,701" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="693" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A-R2</text>
+<text x="853.5" y="693" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="693" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1001.0" y="693" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="1088.5" y="693" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="1138" y="693" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Case missing</text>
+<text x="1288" y="693" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A09–A12</text>
+<rect x="752" y="701" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,726 1413,726" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="718" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A-R3</text>
+<text x="853.5" y="718" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="718" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="718" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1088.5" y="718" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">–</text>
+<text x="1138" y="718" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Invalid state</text>
+<text x="1288" y="718" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A13–A14</text>
+<rect x="752" y="726" width="661" height="25" rx="0" fill="#f7fafb" stroke="none" stroke-width="1.5"/>
+<polyline points="752,751 1413,751" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="743" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A-R4</text>
+<text x="853.5" y="743" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="743" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="743" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1088.5" y="743" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">N</text>
+<text x="1138" y="743" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Stale or infeasible</text>
+<text x="1288" y="743" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A15</text>
+<rect x="752" y="751" width="661" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<polyline points="752,776 1413,776" fill="none" stroke="#405870" stroke-width="0.55" stroke-linejoin="round"/>
+<text x="760" y="768" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A-R5</text>
+<text x="853.5" y="768" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="921.5" y="768" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1001.0" y="768" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1088.5" y="768" font-size="14" text-anchor="middle" font-weight="400" fill="#172c42">Y</text>
+<text x="1138" y="768" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">Attempt commit</text>
+<text x="1288" y="768" font-size="14" text-anchor="start" font-weight="400" fill="#172c42">A16</text>
+<text x="54" y="821" font-size="16" text-anchor="start" font-weight="400" fill="#466079">Y = satisfied    N = failed    – = outcome independent of the condition</text>
+<text x="54" y="849" font-size="16" text-anchor="start" font-weight="400" fill="#466079">Exclusion still derives reasons from failed hard checks. Confirmation follows a successful commit.</text>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+@startuml
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam ArrowColor #344A60
+skinparam ActorBorderColor #344A60
+skinparam UsecaseBackgroundColor #EEF5F8
+skinparam UsecaseBorderColor #344A60
+skinparam RectangleBorderColor #344A60
+title SurgiFlow · UML use cases
+caption
+  Actor associations follow PLAN and the frontend draft.
+  SurgiFlow user also covers anesthesia, nursing and department administration.
+  Protected reads require a session. Amber workflows have pending authorization.
+end caption
+
+actor "SurgiFlow user" as User
+actor "Surgeon" as Surgeon
+actor "OR scheduler" as Scheduler
+Surgeon -up-|> User
+Scheduler -up-|> User
+
+rectangle "SurgiFlow system" {
+  usecase "UC-07\nStart a session" as SignIn
+  usecase "UC-06\nView the approved schedule" as Board
+  usecase "UC-02\nRead resource registry data" as Resources
+  usecase "UC-08\nReview audit history" as Audit
+  usecase "UC-01\nSubmit a surgery case" as Submit
+  usecase "UC-05\nCancel a case" as Cancel
+  usecase "UC-03\nGenerate and compare proposals" as Propose
+  usecase "UC-04\nApprove a proposal" as Approve
+
+  rectangle "Authorization pending" as Pending #FFF4D9 {
+    usecase "UC-09\nMaintain registry and\navailability" as Maintain #FFF4D9
+    usecase "UC-10\nModify a case or\npublished assignment" as Modify #FFF4D9
+    usecase "UC-11\nRecord turnover\nand readiness" as Readiness #FFF4D9
+    Readiness -[hidden]right- Modify
+    Modify -[hidden]right- Maintain
+  }
+}
+
+User -- SignIn
+User -- Board
+User -- Resources
+User -- Audit
+Surgeon -- Submit
+Surgeon -- Cancel : own case
+Scheduler -- Submit
+Scheduler -- Cancel
+Scheduler -- Propose
+Scheduler -- Approve
+@enduml

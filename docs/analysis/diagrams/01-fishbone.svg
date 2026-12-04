@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="660" viewBox="0 0 1390 660" role="img">
+<title>Why an operating-room schedule can become infeasible</title><desc>Hypotheses derived from the SurgiFlow work plan · SWE307 §5.4</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#405870"/></marker></defs>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="0" y="0" width="1390" height="660" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="54" y="50" font-size="30" text-anchor="start" font-weight="700" fill="#172c42">Why an operating-room schedule can become infeasible</text>
+<text x="55" y="82" font-size="16" text-anchor="start" font-weight="400" fill="#466079">Hypotheses derived from the SurgiFlow work plan · SWE307 §5.4</text>
+<polyline points="55,328 1082,328" fill="none" stroke="#405870" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1083" y="274" width="258" height="108" rx="14" fill="#eef5f8" stroke="#405870" stroke-width="1.5"/>
+<text x="1212" y="315" font-size="19" text-anchor="middle" font-weight="700" fill="#172c42">Conflicting or unsuitable</text>
+<text x="1212" y="343" font-size="18" text-anchor="middle" font-weight="400" fill="#172c42">operating-room assignments</text>
+<polyline points="227,142 352,328" fill="none" stroke="#405870" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="72,195.94 263.25,195.94" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="72" y="187.94" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Incomplete case needs</text>
+<polyline points="72,264.76 309.5,264.76" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="72" y="256.76" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Wrong duration input</text>
+<text x="72" y="132" font-size="20" text-anchor="start" font-weight="700" fill="#172c42">Case information</text>
+<polyline points="537,142 662,328" fill="none" stroke="#405870" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="382,195.94 573.25,195.94" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="382" y="187.94" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Missing capability</text>
+<polyline points="382,264.76 619.5,264.76" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="382" y="256.76" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Room is inactive</text>
+<text x="382" y="132" font-size="20" text-anchor="start" font-weight="700" fill="#172c42">Rooms</text>
+<polyline points="847,142 972,328" fill="none" stroke="#405870" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="692,195.94 883.25,195.94" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="692" y="187.94" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Qualification gap</text>
+<polyline points="692,264.76 929.5,264.76" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="692" y="256.76" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Staff unavailable</text>
+<text x="692" y="132" font-size="20" text-anchor="start" font-weight="700" fill="#172c42">Staff</text>
+<polyline points="227,514 352,328" fill="none" stroke="#405870" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="72,460.06 263.25,460.06" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="72" y="452.06" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Equipment unavailable</text>
+<polyline points="72,391.24 309.5,391.24" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="72" y="383.24" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Same item allocated twice</text>
+<text x="72" y="545" font-size="20" text-anchor="start" font-weight="700" fill="#172c42">Equipment</text>
+<polyline points="537,514 662,328" fill="none" stroke="#405870" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="382,460.06 573.25,460.06" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="382" y="452.06" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Setup time omitted</text>
+<polyline points="382,391.24 619.5,391.24" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="382" y="383.24" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Turnover interval overlaps</text>
+<text x="382" y="545" font-size="20" text-anchor="start" font-weight="700" fill="#172c42">Room preparation</text>
+<polyline points="847,514 972,328" fill="none" stroke="#405870" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="692,460.06 883.25,460.06" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="692" y="452.06" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Availability changes</text>
+<polyline points="692,391.24 929.5,391.24" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="692" y="383.24" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Competing approvals</text>
+<text x="692" y="545" font-size="20" text-anchor="start" font-weight="700" fill="#172c42">Approval timing</text>
+<polyline points="54,585 1341,585" fill="none" stroke="#405870" stroke-width="1" stroke-linejoin="round"/>
+<text x="54" y="615" font-size="16" text-anchor="start" font-weight="400" fill="#466079">Cause categories reflect case inputs, resource constraints and approval rules in PLAN §§5–8.</text>
+</g>
+</svg>
