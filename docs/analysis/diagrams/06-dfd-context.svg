@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790" role="img">
+<title>Data flow diagram · Context</title><desc>Case, resource registry, scheduling and read flows · Process 0</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#405870"/></marker></defs>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="0" y="0" width="1280" height="790" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="54" y="50" font-size="30" text-anchor="start" font-weight="700" fill="#172c42">Data flow diagram · Context</text>
+<text x="55" y="82" font-size="16" text-anchor="start" font-weight="400" fill="#466079">Case, resource registry, scheduling and read flows · Process 0</text>
+<rect x="55" y="122" width="210" height="550" rx="0" fill="#eef5f8" stroke="#405870" stroke-width="1.5"/>
+<rect x="1015" y="122" width="210" height="550" rx="18" fill="#eef5f8" stroke="#405870" stroke-width="1.5"/>
+<text x="160" y="388" font-size="19" text-anchor="middle" font-weight="700" fill="#172c42">E1</text>
+<text x="160" y="419" font-size="19" text-anchor="middle" font-weight="400" fill="#172c42">OR system users</text>
+<text x="1120" y="388" font-size="19" text-anchor="middle" font-weight="700" fill="#172c42">0</text>
+<text x="1120" y="419" font-size="19" text-anchor="middle" font-weight="400" fill="#172c42">SurgiFlow</text>
+<polyline points="265,152 1015,152" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="144.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F01  Sign-in / demo account request</text>
+<polyline points="1015,194 265,194" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="186.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F02  Session / accounts / sign-in error</text>
+<polyline points="265,241 1015,241" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="233.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F03  Case submission / cancellation</text>
+<polyline points="1015,283 265,283" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="275.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F04  Case result / error</text>
+<polyline points="265,330 1015,330" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="322.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F05  Proposal request</text>
+<polyline points="1015,372 265,372" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="364.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F06  Proposals / reasons / error</text>
+<polyline points="265,419 1015,419" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="411.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F07  Approval selection</text>
+<polyline points="1015,461 265,461" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="453.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F08  Booking outcome / error</text>
+<polyline points="265,508 1015,508" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="500.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F09  Case / board / registry / audit query</text>
+<polyline points="1015,550 265,550" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="542.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F10  Authorized view / error</text>
+<polyline points="265,597 1015,597" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="589.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F11  Register resource / block room</text>
+<polyline points="1015,639 265,639" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="631.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F12  Registry change result / error</text>
+<text x="55" y="710" font-size="17" text-anchor="start" font-weight="400" fill="#466079">E1 groups the five OR user roles. Authorization for registry changes is pending.</text>
+<text x="55" y="742" font-size="17" text-anchor="start" font-weight="400" fill="#466079">Planned separately: broader registry updates, case or assignment modification, and readiness changes.</text>
+</g>
+</svg>

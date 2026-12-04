@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam ArrowColor #344A60
+skinparam conditionStyle diamond
+skinparam activity {
+  BackgroundColor #EEF5F8
+  BorderColor #344A60
+  DiamondBackgroundColor #F7F3E7
+  DiamondBorderColor #344A60
+  StartColor #172C42
+  EndColor #172C42
+}
+title Booking approval and confirmation · UC-04
+caption Draft stale behavior returns a conflict and allows regeneration. Publication policy is open (Q-09).
+
+|Scheduler|
+start
+:Choose a proposal and request approval;
+|SurgiFlow|
+if (Authorized scheduler?) then ([yes])
+else ([no])
+  :Deny request and safely record\nunauthorized approval as applicable;
+  stop
+endif
+:Open approval transaction\nand read current case and planning facts;
+if (Current data read succeeded?) then ([yes])
+else ([no])
+  :Return planning-data error;
+  stop
+endif
+if (Case exists and is eligible?) then ([yes])
+else ([no])
+  :Return missing-case or lifecycle error;
+  stop
+endif
+:Check proposal against the case, current\navailability, allocation and hard rules;
+if (Selection is currently feasible?) then ([yes])
+else ([no])
+  :Return stale or invalid selection outcome\nand allow fresh proposals;
+  stop
+endif
+:Try to commit booking, case update\nand outbox event atomically;
+if (Commit succeeds?) then ([yes])
+  :Record attributable approval and\nconfirm the committed assignment;
+  |Scheduler|
+  :Receive booking confirmation;
+  stop
+else ([no])
+  |SurgiFlow|
+  :Keep booking state consistent and\nreturn conflict or commit error;
+  stop
+endif
+@enduml

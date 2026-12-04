@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="984" viewBox="0 0 1470 984" role="img">
+<title>Data flow diagram · Level 1</title><desc>Decomposition of process 3.0 · Generate and approve schedule proposals</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#405870"/></marker></defs>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="0" y="0" width="1470" height="984" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="54" y="50" font-size="30" text-anchor="start" font-weight="700" fill="#172c42">Data flow diagram · Level 1</text>
+<text x="55" y="82" font-size="16" text-anchor="start" font-weight="400" fill="#466079">Decomposition of process 3.0 · Generate and approve schedule proposals</text>
+<rect x="54" y="160.0" width="195" height="106" rx="0" fill="#eef5f8" stroke="#405870" stroke-width="1.5"/>
+<text x="151.5" y="203.0" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">E1</text>
+<text x="151.5" y="227.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">OR system users</text>
+<rect x="570" y="160.0" width="230" height="106" rx="16" fill="#eef5f8" stroke="#405870" stroke-width="1.5"/>
+<text x="685" y="190.0" font-size="17" text-anchor="middle" font-weight="700" fill="#172c42">3.1</text>
+<text x="685" y="215.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">Check request, generate</text>
+<text x="685" y="236.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">and filter candidates</text>
+<polyline points="249,219.0 570,219.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="409.5" y="211.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F05  Proposal request</text>
+<rect x="1160" y="144.5" width="280" height="39" rx="0" fill="#ffffff" stroke="#405870" stroke-width="1.5"/>
+<polyline points="1209,144.5 1209,183.5" fill="none" stroke="#405870" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1184" y="170.0" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">D2</text>
+<text x="1220" y="170.0" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Case records</text>
+<polyline points="1160,165.5 882,165.5 840,200.0 800,200.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1020" y="159.5" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">S01 Case requirements / state</text>
+<rect x="1160" y="193.5" width="280" height="39" rx="0" fill="#ffffff" stroke="#405870" stroke-width="1.5"/>
+<polyline points="1209,193.5 1209,232.5" fill="none" stroke="#405870" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1184" y="219.0" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">D3</text>
+<text x="1220" y="219.0" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Resource / availability records</text>
+<polyline points="1160,214.5 882,214.5 840,213.0 800,213.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1020" y="208.5" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">S02 Resource / availability facts</text>
+<rect x="1160" y="242.5" width="280" height="39" rx="0" fill="#ffffff" stroke="#405870" stroke-width="1.5"/>
+<polyline points="1209,242.5 1209,281.5" fill="none" stroke="#405870" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1184" y="268.0" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">D4</text>
+<text x="1220" y="268.0" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Assignment records</text>
+<polyline points="1160,263.5 882,263.5 840,226.0 800,226.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1020" y="257.5" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">S03 Existing allocations</text>
+<rect x="54" y="340.0" width="195" height="106" rx="0" fill="#eef5f8" stroke="#405870" stroke-width="1.5"/>
+<text x="151.5" y="383.0" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">E1</text>
+<text x="151.5" y="407.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">OR system users</text>
+<rect x="570" y="340.0" width="230" height="106" rx="16" fill="#eef5f8" stroke="#405870" stroke-width="1.5"/>
+<text x="685" y="370.0" font-size="17" text-anchor="middle" font-weight="700" fill="#172c42">3.2</text>
+<text x="685" y="395.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">Rank feasible options</text>
+<text x="685" y="416.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">and prepare result</text>
+<polyline points="570,399.0 249,399.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="409.5" y="391.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F06  Proposals / reasons / error</text>
+<rect x="1160" y="373.5" width="280" height="39" rx="0" fill="#ffffff" stroke="#405870" stroke-width="1.5"/>
+<polyline points="1209,373.5 1209,412.5" fill="none" stroke="#405870" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1184" y="399.0" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">D5</text>
+<text x="1220" y="399.0" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Audit / pending event records</text>
+<polyline points="800,393.0 840,393.0 882,394.5 1160,394.5" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1020" y="388.5" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">S06a Proposal audit</text>
+<polyline points="685,266.0 685,340.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="703" y="308.0" font-size="17" text-anchor="start" font-weight="400" fill="#172c42">T01  Feasible candidates / reasons / error</text>
+<polyline points="54,487 1440,487" fill="none" stroke="#405870" stroke-width="0.8" stroke-linejoin="round"/>
+<rect x="54" y="630.0" width="195" height="106" rx="0" fill="#eef5f8" stroke="#405870" stroke-width="1.5"/>
+<text x="151.5" y="673.0" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">E1</text>
+<text x="151.5" y="697.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">OR system users</text>
+<rect x="570" y="630.0" width="230" height="106" rx="16" fill="#eef5f8" stroke="#405870" stroke-width="1.5"/>
+<text x="685" y="660.0" font-size="17" text-anchor="middle" font-weight="700" fill="#172c42">3.3</text>
+<text x="685" y="685.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">Authorize, recheck and</text>
+<text x="685" y="706.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">confirm valid booking</text>
+<polyline points="249,677.0 570,677.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="409.5" y="669.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F07  Approval selection</text>
+<polyline points="570,701.0 249,701.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="409.5" y="693.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">F08  Booking outcome / error</text>
+<rect x="1160" y="565.0" width="280" height="64" rx="0" fill="#ffffff" stroke="#405870" stroke-width="1.5"/>
+<polyline points="1209,565.0 1209,629.0" fill="none" stroke="#405870" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1184" y="603.0" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">D2</text>
+<text x="1220" y="603.0" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Case records</text>
+<polyline points="1160,586.0 882,586.0 840,650.5 800,650.5" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1020" y="580.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">S01 Case requirements / state</text>
+<polyline points="800,663.5 840,663.5 882,611.0 1160,611.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1020" y="605.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">S04 Updated case status</text>
+<rect x="1160" y="639.0" width="280" height="39" rx="0" fill="#ffffff" stroke="#405870" stroke-width="1.5"/>
+<polyline points="1209,639.0 1209,678.0" fill="none" stroke="#405870" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1184" y="664.5" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">D3</text>
+<text x="1220" y="664.5" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Resource / availability records</text>
+<polyline points="1160,660.0 882,660.0 840,676.5 800,676.5" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1020" y="654.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">S02 Resource / availability facts</text>
+<rect x="1160" y="688.0" width="280" height="64" rx="0" fill="#ffffff" stroke="#405870" stroke-width="1.5"/>
+<polyline points="1209,688.0 1209,752.0" fill="none" stroke="#405870" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1184" y="726.0" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">D4</text>
+<text x="1220" y="726.0" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Assignment records</text>
+<polyline points="1160,709.0 882,709.0 840,689.5 800,689.5" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1020" y="703.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">S03 Existing allocations</text>
+<polyline points="800,702.5 840,702.5 882,734.0 1160,734.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1020" y="728.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">S05 Approved assignment</text>
+<rect x="1160" y="762.0" width="280" height="39" rx="0" fill="#ffffff" stroke="#405870" stroke-width="1.5"/>
+<polyline points="1209,762.0 1209,801.0" fill="none" stroke="#405870" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1184" y="787.5" font-size="16" text-anchor="middle" font-weight="700" fill="#172c42">D5</text>
+<text x="1220" y="787.5" font-size="16" text-anchor="start" font-weight="400" fill="#172c42">Audit / pending event records</text>
+<polyline points="800,715.5 840,715.5 882,783.0 1160,783.0" fill="none" stroke="#405870" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1020" y="777.0" font-size="17" text-anchor="middle" font-weight="400" fill="#172c42">S06b Booking/denial audit + event</text>
+<text x="54" y="902" font-size="16" text-anchor="start" font-weight="400" fill="#466079">3.3 reads fresh planning facts when approval is requested. Successful approval writes S04, S05 and the booking event together.</text>
+<text x="54" y="929" font-size="16" text-anchor="start" font-weight="400" fill="#466079">S06a and S06b partition the parent’s S06 flow. T01 stays within process 3.0.</text>
+<text x="54" y="956" font-size="16" text-anchor="start" font-weight="400" fill="#466079">Resource registration and room blocks belong to sibling process 5.0. Scheduling reads their data from D3.</text>
+</g>
+</svg>

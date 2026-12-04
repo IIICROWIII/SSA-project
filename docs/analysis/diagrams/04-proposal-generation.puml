@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam ArrowColor #344A60
+skinparam conditionStyle diamond
+skinparam activity {
+  BackgroundColor #EEF5F8
+  BorderColor #344A60
+  DiamondBackgroundColor #F7F3E7
+  DiamondBorderColor #344A60
+  StartColor #172C42
+  EndColor #172C42
+}
+title Proposal generation and ranking · UC-03
+caption Proposal evaluation leaves booking state unchanged.
+
+|Scheduler|
+start
+:Request options for the case;
+|SurgiFlow|
+if (Authorized scheduler?) then ([yes])
+else ([no])
+  :Return session or role error;
+  stop
+endif
+if (Existing, eligible case?) then ([yes])
+else ([no])
+  :Return missing-case or lifecycle error;
+  stop
+endif
+:Load consistent planning data\n(case, window, resources, allocations);
+if (Planning data usable?) then ([yes])
+else ([no])
+  :Report planning-data error;
+  stop
+endif
+:Generate candidate combinations;
+:Exclude hard-rule failures\nand collect rejection reasons;
+note right
+  Check room suitability, staff
+  and equipment eligibility,
+  overlaps, setup, and turnover.
+end note
+if (Any feasible candidates?) then ([yes])
+  :Rank feasible options and explain scores;
+else ([no])
+  :Prepare empty result with constraint reasons;
+endif
+:Record proposal evaluation and return result;
+|Scheduler|
+:Review options or rejection reasons;
+stop
+@enduml
