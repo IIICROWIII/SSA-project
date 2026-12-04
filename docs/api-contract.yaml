@@ -1,0 +1,455 @@
+openapi: 3.1.0
+info:
+  title: SurgiFlow API
+  version: 0.1.0
+  description: Case-intake and operating-room resource contract. All examples use synthetic data.
+servers:
+  - url: http://localhost:8080/api/v1
+paths:
+  /cases:
+    post:
+      summary: Submit a surgery case request
+      operationId: createSurgeryCase
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSurgeryCaseRequest'
+            example:
+              requesterReference: scheduler-demo-01
+              priority: NORMAL
+              expectedDurationMinutes: 90
+              requestedWindowStart: '2026-12-04T07:00:00Z'
+              requestedWindowEnd: '2026-12-04T15:00:00Z'
+              requiredCapabilities: [GENERAL_SURGERY]
+      responses:
+        '201':
+          description: Case created
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SurgeryCase'
+        '400':
+          description: Invalid request fields or time range
+  /cases/{id}:
+    get:
+      summary: Retrieve a surgery case
+      operationId: getSurgeryCase
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Case found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SurgeryCase'
+        '404':
+          description: Case not found
+  /operating-rooms:
+    post:
+      summary: Register an operating room
+      operationId: registerOperatingRoom
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterOperatingRoomRequest'
+            example:
+              roomCode: OR-01
+              name: Main Operating Room 1
+              location: Building A, Floor 2
+              capabilities: [GENERAL_SURGERY, LAPAROSCOPY]
+      responses:
+        '201':
+          description: Operating room registered
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperatingRoom'
+        '400':
+          description: Invalid room fields
+        '409':
+          description: Room code already exists
+    get:
+      summary: List operating rooms
+      operationId: listOperatingRooms
+      responses:
+        '200':
+          description: Operating rooms ordered by room code
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OperatingRoom'
+  /operating-rooms/{id}:
+    get:
+      summary: Retrieve an operating room
+      operationId: getOperatingRoom
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Operating room found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperatingRoom'
+        '404':
+          description: Operating room not found
+  /staff-members:
+    post:
+      summary: Register a staff resource using a synthetic code
+      operationId: registerStaffMember
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterStaffMemberRequest'
+            example:
+              staffCode: STAFF-001
+              role: SURGEON
+              capabilities: [GENERAL_SURGERY]
+      responses:
+        '201':
+          description: Staff resource registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffMember'
+        '400':
+          description: Invalid staff fields
+        '409':
+          description: Staff code already exists
+    get:
+      summary: List staff resources
+      operationId: listStaffMembers
+      responses:
+        '200':
+          description: Staff resources ordered by code
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StaffMember'
+  /equipment-items:
+    post:
+      summary: Register equipment using a synthetic code
+      operationId: registerEquipmentItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterEquipmentItemRequest'
+            example:
+              equipmentCode: EQ-001
+              equipmentType: ANESTHESIA_MACHINE
+              capabilities: [ANESTHESIA]
+      responses:
+        '201':
+          description: Equipment registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EquipmentItem'
+        '400':
+          description: Invalid equipment fields
+        '409':
+          description: Equipment code already exists
+    get:
+      summary: List equipment resources
+      operationId: listEquipmentItems
+      responses:
+        '200':
+          description: Equipment resources ordered by code
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EquipmentItem'
+  /operating-rooms/{roomId}/unavailability:
+    post:
+      summary: Block an operating room for a time period
+      operationId: blockOperatingRoom
+      parameters:
+        - name: roomId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRoomUnavailablePeriodRequest'
+            example:
+              startsAt: '2026-12-12T08:00:00Z'
+              endsAt: '2026-12-12T12:00:00Z'
+              reason: MAINTENANCE
+      responses:
+        '201':
+          description: Unavailable period registered
+        '400':
+          description: Invalid or reversed time range
+        '404':
+          description: Operating room not found
+        '409':
+          description: Period overlaps an existing room block
+    get:
+      summary: List unavailable periods for a room
+      operationId: listOperatingRoomUnavailability
+      parameters:
+        - name: roomId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Room unavailable periods ordered by start time
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomUnavailablePeriod'
+  /cases/{caseId}/schedule-candidates:
+    get:
+      summary: Propose feasible room and time candidates for a case
+      operationId: proposeScheduleCandidates
+      parameters:
+        - name: caseId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: stepMinutes
+          in: query
+          schema:
+            type: integer
+            default: 30
+            minimum: 5
+            maximum: 240
+        - name: maxCandidates
+          in: query
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Feasible room and time candidates with excluded-room explanations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleCandidateProposal'
+        '400':
+          description: Unsupported case status or invalid candidate search parameters
+        '404':
+          description: Case not found
+  /schedule-assignments:
+    post:
+      summary: Commit a room and time slot for a case
+      operationId: scheduleCase
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleCaseRequest'
+            example:
+              caseId: 9392522b-a856-4bb4-9e01-2caee98072e2
+              roomId: 71b1e227-ad48-48f2-8df0-f421a1af2c77
+              startsAt: '2026-12-10T08:00:00Z'
+      responses:
+        '201':
+          description: Room slot committed and case status changed to SCHEDULED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduledRoomAssignment'
+        '400':
+          description: Invalid request or time outside the requested window
+        '404':
+          description: Case or room not found
+        '409':
+          description: Room, case, or downtime conflict
+components:
+  schemas:
+    CreateSurgeryCaseRequest:
+      type: object
+      required: [requesterReference, priority, expectedDurationMinutes, requestedWindowStart, requestedWindowEnd, requiredCapabilities]
+      properties:
+        requesterReference: { type: string, minLength: 1, maxLength: 80 }
+        priority: { type: string, enum: [LOW, NORMAL, HIGH, URGENT] }
+        expectedDurationMinutes: { type: integer, minimum: 1 }
+        requestedWindowStart: { type: string, format: date-time }
+        requestedWindowEnd: { type: string, format: date-time }
+        requiredCapabilities:
+          type: array
+          minItems: 1
+          items: { type: string, minLength: 1, maxLength: 80 }
+    SurgeryCase:
+      allOf:
+        - $ref: '#/components/schemas/CreateSurgeryCaseRequest'
+        - type: object
+          required: [id, caseCode, status, createdAt]
+          properties:
+            id: { type: string, format: uuid }
+            caseCode: { type: string, pattern: '^SF-[A-F0-9]{8}$' }
+            status: { type: string, enum: [REQUESTED, READY_FOR_SCHEDULING, SCHEDULED, CANCELLED] }
+            createdAt: { type: string, format: date-time }
+    RegisterOperatingRoomRequest:
+      type: object
+      required: [roomCode, name, location, capabilities]
+      properties:
+        roomCode: { type: string, minLength: 1, maxLength: 24 }
+        name: { type: string, minLength: 1, maxLength: 120 }
+        location: { type: string, minLength: 1, maxLength: 160 }
+        capabilities:
+          type: array
+          minItems: 1
+          items: { type: string, minLength: 1, maxLength: 80 }
+    OperatingRoom:
+      allOf:
+        - $ref: '#/components/schemas/RegisterOperatingRoomRequest'
+        - type: object
+          required: [id, active, createdAt]
+          properties:
+            id: { type: string, format: uuid }
+            active: { type: boolean }
+            createdAt: { type: string, format: date-time }
+    RegisterStaffMemberRequest:
+      type: object
+      required: [staffCode, role, capabilities]
+      properties:
+        staffCode: { type: string, maxLength: 24 }
+        role: { type: string, enum: [SURGEON, ANESTHESIOLOGIST, NURSE, TECHNICIAN, OTHER] }
+        capabilities:
+          type: array
+          minItems: 1
+          items: { type: string, maxLength: 80 }
+    StaffMember:
+      allOf:
+        - $ref: '#/components/schemas/RegisterStaffMemberRequest'
+        - type: object
+          required: [id, active, createdAt]
+          properties:
+            id: { type: string, format: uuid }
+            active: { type: boolean }
+            createdAt: { type: string, format: date-time }
+    RegisterEquipmentItemRequest:
+      type: object
+      required: [equipmentCode, equipmentType, capabilities]
+      properties:
+        equipmentCode: { type: string, maxLength: 24 }
+        equipmentType: { type: string, maxLength: 64 }
+        capabilities:
+          type: array
+          minItems: 1
+          items: { type: string, maxLength: 80 }
+    EquipmentItem:
+      allOf:
+        - $ref: '#/components/schemas/RegisterEquipmentItemRequest'
+        - type: object
+          required: [id, active, createdAt]
+          properties:
+            id: { type: string, format: uuid }
+            active: { type: boolean }
+            createdAt: { type: string, format: date-time }
+    CreateRoomUnavailablePeriodRequest:
+      type: object
+      required: [startsAt, endsAt, reason]
+      properties:
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        reason: { type: string, enum: [MAINTENANCE, CLEANING, STAFFING, OTHER] }
+    RoomUnavailablePeriod:
+      allOf:
+        - $ref: '#/components/schemas/CreateRoomUnavailablePeriodRequest'
+        - type: object
+          required: [id, roomId, createdAt]
+          properties:
+            id: { type: string, format: uuid }
+            roomId: { type: string, format: uuid }
+            createdAt: { type: string, format: date-time }
+    ScheduleCandidateProposal:
+      type: object
+      required: [caseId, generatedAt, stepMinutes, candidates, excludedRooms, scopeNote]
+      properties:
+        caseId: { type: string, format: uuid }
+        generatedAt: { type: string, format: date-time }
+        stepMinutes: { type: integer }
+        candidates:
+          type: array
+          items:
+            type: object
+            required: [roomId, roomCode, startsAt, endsAt, matchedCapabilities, explanation]
+            properties:
+              roomId: { type: string, format: uuid }
+              roomCode: { type: string }
+              startsAt: { type: string, format: date-time }
+              endsAt: { type: string, format: date-time }
+              matchedCapabilities:
+                type: array
+                items: { type: string }
+              explanation: { type: string }
+        excludedRooms:
+          type: array
+          items:
+            type: object
+            required: [roomId, roomCode, reason]
+            properties:
+              roomId: { type: string, format: uuid }
+              roomCode: { type: string }
+              reason: { type: string }
+        scopeNote: { type: string }
+    ScheduleCaseRequest:
+      type: object
+      required: [caseId, roomId, startsAt]
+      properties:
+        caseId: { type: string, format: uuid }
+        roomId: { type: string, format: uuid }
+        startsAt: { type: string, format: date-time }
+    ScheduledRoomAssignment:
+      type: object
+      required: [id, caseId, caseCode, roomId, roomCode, startsAt, endsAt, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        caseId: { type: string, format: uuid }
+        caseCode: { type: string }
+        roomId: { type: string, format: uuid }
+        roomCode: { type: string }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }

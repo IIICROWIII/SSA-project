@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: surgiflow-postgres
+    environment:
+      POSTGRES_DB: surgiflow
+      POSTGRES_USER: surgiflow
+      POSTGRES_PASSWORD: change-me-local
+    ports:
+      - "5432:5432"
+    volumes:
+      - surgiflow-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U surgiflow -d surgiflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  surgiflow-postgres-data:
