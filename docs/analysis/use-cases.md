@@ -1,6 +1,6 @@
 # Detailed use cases
 
-The [UML use case diagram](diagrams/02-use-cases.svg) includes UC-01 through UC-11. UC-09 through UC-11 appear in the authorization-pending group. The backend has partial support for UC-09 through registration and room downtime. Outcome codes below are from the frontend draft. The [traceability matrix](traceability-matrix.md) defines each cited acceptance criterion, and [feature coverage](feature-coverage.md) records current backend differences.
+These use cases describe target behavior. The [UML diagram](diagrams/02-use-cases.svg) includes UC-01 through UC-11 and groups UC-09 through UC-11 under pending authorization. The [traceability matrix](traceability-matrix.md) defines the acceptance criteria, and [feature coverage](feature-coverage.md) records current implementation gaps.
 
 ## UC-01 Submit a surgery case
 
@@ -8,7 +8,7 @@ The [UML use case diagram](diagrams/02-use-cases.svg) includes UC-01 through UC-
 
 **Main flow.** (1) The requester enters procedure, responsible surgeon, duration, recorded priority, room capability and equipment requirements, and planning date/time preference. Optional notes use synthetic information. (2) The requester submits. (3) SurgiFlow checks permissions, priority authority and case fields. (4) SurgiFlow saves the request with a synthetic code and records submission. (5) It returns the submitted case for scheduling.
 
-**Alternatives and exit.** Missing or invalid fields return field feedback and allow correction. A missing session or insufficient permission returns a denial. If saving fails, the system returns an error and does not report submission success. The draft saves directly as `SUBMITTED` (“Waiting” in the UI).
+**Alternatives and exit.** Missing or invalid fields return field feedback and allow correction. A missing session or insufficient permission returns a denial. If saving fails, the system returns an error. The UI represents a submitted case as `SUBMITTED` (“Waiting”).
 
 **Trace.** FR-01, FR-02, FR-03, FR-12 · BR-01, BR-02, BR-03, BR-14, BR-18 · AC-01, AC-13, AC-14, AC-18, AC-27, AC-28.
 
@@ -24,7 +24,7 @@ The [UML use case diagram](diagrams/02-use-cases.svg) includes UC-01 through UC-
 
 ## UC-03 Generate and compare proposals
 
-**Actor and entry.** An authenticated scheduler requests proposals for an eligible case. The draft uses the submitted case’s planning date.
+**Actor and entry.** An authenticated scheduler requests proposals for an eligible case with a planning window.
 
 **Main flow.** (1) SurgiFlow verifies permission and case eligibility. (2) It reads the case, planning window, resources, availability and approved allocations consistently. (3) It generates combinations and excludes those that fail applicable hard checks. (4) It ranks the feasible set by the agreed policy and returns options, score reasons and relevant rejection information. (5) The scheduler reviews the result and may select an option for UC-04 or leave the case waiting. The proposal action is auditable under PLAN §8.
 
@@ -36,7 +36,7 @@ The [UML use case diagram](diagrams/02-use-cases.svg) includes UC-01 through UC-
 
 **Actor and entry.** The scheduler has an option returned for the case and chooses it explicitly.
 
-**Main flow.** (1) The scheduler requests approval. (2) SurgiFlow checks permission and case eligibility. (3) In the approval transaction it confirms that the choice is valid for that case, reads current planning facts, and rechecks hard constraints. (4) It commits the approved assignment, case status update and event atomically. (5) It records the change in audit history and confirms the committed assignment. The draft shows an `APPROVED` assignment and `SCHEDULED` case on the board; the publication policy remains open.
+**Main flow.** (1) The scheduler requests approval. (2) SurgiFlow checks permission and case eligibility. (3) In the approval transaction it confirms that the choice is valid for that case, reads current planning facts, and rechecks hard constraints. (4) It commits the approved assignment, case status update and event atomically. (5) It records the change in audit history and confirms the committed assignment. Q-09 governs the timing of publication.
 
 **Alternatives and exit.** Deny unauthenticated or unauthorized requests and apply safe recording to unauthorized approval as agreed. Return a missing-case or lifecycle error when applicable. Return a stale/infeasible outcome if availability changed or constraints no longer hold. The draft asks the scheduler to regenerate. On commit failure, report an error and leave no partial booking. In a race for the same resource, at most one conflicting approval can succeed. After successful commit, the planned notification process may retry a delivery without changing the booking or repeating the effective notification.
 
@@ -56,7 +56,7 @@ The [UML use case diagram](diagrams/02-use-cases.svg) includes UC-01 through UC-
 
 **Actor and entry.** An authenticated reader with the applicable permission selects a date or report.
 
-**Main flow.** (1) SurgiFlow checks access. (2) It reads the applicable cases, resources and assignments. (3) It shows approved assignments and room buffers. The current board also shows waiting cases separately and calculates overall utilization. Approved release scope determines which additional utilization and exception summaries are available.
+**Main flow.** (1) SurgiFlow checks access. (2) It reads the applicable cases, resources and assignments. (3) It shows approved assignments, any recorded room buffers and a separate waiting list. Reporting scope and utilization measures remain open under Q-11.
 
 **Alternatives and exit.** A day without bookings shows an empty schedule. Failure to load data returns an error. A denied request returns no protected data.
 

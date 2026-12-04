@@ -1,6 +1,6 @@
 # Decision tables and rule reduction
 
-These limited-entry tables use Y (satisfied), N (failed) and – (the outcome is independent of this condition). The full tables enumerate all 16 logical combinations, including combinations that would never be evaluated after an earlier guard fails. The reduced rules are disjoint, cover the full input space, and retain the same actions. The [report figure](diagrams/09-decision-tables.svg) presents both views.
+These tables model target decisions. Y means satisfied, N means failed, and – means the outcome is independent of the condition. Each full table enumerates all 16 combinations, including inputs that an earlier guard would prevent the system from evaluating. The reduced rules are disjoint, cover the full input space and preserve the actions. The [decision-table figure](diagrams/09-decision-tables.svg) shows both forms.
 
 ## Candidate feasibility (UC-03)
 
@@ -55,7 +55,7 @@ Evaluate after receiving a processable approval request. Malformed requests and 
 - **State** — case is still eligible (BR-10).
 - **Current** — selected option is valid for that case and still feasible under current facts and applicable hard rules, in the approval transaction (BR-11).
 
-Record a conflict/invalid selection without changing the booking. A stale overlap maps to the draft’s stale rejection and regeneration path. Confirm approval error precedence and exact outcomes at Q-08. **Attempt commit** permits the atomic write (BR-11, BR-15). Return confirmation only if the transaction succeeds (AC-16, AC-17).
+Return a stale or invalid selection outcome and leave the booking unchanged. Error precedence and the recovery response remain open under Q-08. **Attempt commit** permits the atomic write (BR-11, BR-15). Confirmation follows a successful commit (AC-16, AC-17).
 
 ### Full approval rules
 

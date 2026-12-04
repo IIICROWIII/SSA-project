@@ -1,11 +1,11 @@
 # Business rules and scheduling constraints
 
-The rules describe the intended system. References to the draft API and demo settings are subject to G2/G3 decisions. See [feature coverage](feature-coverage.md) for the evidence status.
+These rules define target behavior. The frontend draft and prototype illustrate some of the rules. [Feature coverage](feature-coverage.md) records current backend behavior and gaps.
 
 | ID | Business rule | Source or decision |
 |---|---|---|
 | BR-01 | Protected actions require a current session and the applicable server-side permission. The scheduler is the approval authority. Denial cannot create or change a booking. | PLAN §§5, 8, 13; Q-01 |
-| BR-02 | A submitted case must meet the agreed field and resource requirements and have a positive duration. The API draft creates and submits in one operation and returns `SUBMITTED`. | PLAN §§6–7; API; Q-03, Q-04 |
+| BR-02 | A submitted case must meet the agreed field and resource requirements and have a positive duration. The frontend draft creates and submits in one operation with status `SUBMITTED`. | PLAN §§6–7; Q-03, Q-04 |
 | BR-03 | An authorized clinical user supplies case priority. The scheduler uses the recorded priority as permitted by policy. Scoring uses recorded priority and leaves clinical urgency to the clinician. | PLAN §§5, 7; Q-02 |
 | BR-04 | A candidate room must be active and have every required capability. | PLAN §§5, 7; HC-01 |
 | BR-05 | Required staff must meet the agreed qualifications, active status and availability for their assignment. | PLAN §§5, 7; HC-02; Q-05 |
@@ -13,10 +13,10 @@ The rules describe the intended system. References to the draft API and demo set
 | BR-07 | A room, staff member or equipment item cannot be allocated to conflicting assignments. Room occupancy includes required buffers. | PLAN §§5, 7–8; HC-04 |
 | BR-08 | Enforce required setup, turnover and planning-window limits. Apply the agreed interval rules to room availability. | PLAN §§5–7; HC-05, HC-06; Q-06 |
 | BR-09 | Rank only feasible alternatives. Show how the agreed soft preferences and recorded priority affected the ranking. Leave selection to the scheduler. | PLAN §§5–6, 9; SC-01, SC-02, SC-03, SC-04; Q-07 |
-| BR-10 | Generate and approve proposals only for eligible cases. The draft supports these actions for cases in `SUBMITTED` state only. | PLAN §§4, 9; API/MOCK; Q-04 |
+| BR-10 | Generate and approve proposals only for eligible cases. The frontend prototype limits these actions to `SUBMITTED` cases. | PLAN §§4, 9; Q-04 |
 | BR-11 | At approval, verify that the selection belongs to the current case and recheck current facts within the same transaction as the write. If the selection has become infeasible, return a safe rejection or fresh alternatives under the agreed policy. Confirm only after commit. | PLAN §§6–8, 13; Q-08 |
-| BR-12 | Only approved assignments are eligible for publication. The draft shows them on the board after approval, with room occupancy and buffer. | PLAN §§4–5; API/UX; Q-09 |
-| BR-13 | Cancellation must satisfy permissions and lifecycle. The draft requires a reason, allows the scheduler and the responsible surgeon, and rejects cancellation of `CANCELLED` or `COMPLETED` cases. A successful cancellation releases approved allocations and creates history. | PLAN §§4, 9, 13; API/MOCK; Q-01, Q-04 |
+| BR-12 | Only approved assignments are eligible for publication. The target board shows room occupancy and any recorded buffer. | PLAN §§4–5; Q-09 |
+| BR-13 | Cancellation must satisfy permissions and lifecycle. The frontend prototype requires a reason, allows the scheduler and the responsible surgeon, and rejects cancellation of `CANCELLED` or `COMPLETED` cases. A successful cancellation releases approved allocations and creates history. | PLAN §§4, 9, 13; Q-01, Q-04 |
 | BR-14 | Record relevant events with actor, action, target, time and summary. Capture denied approval safely under the agreed policy. | PLAN §§8, 13; Q-10 |
 | BR-15 | Persist the booking and its outbox event atomically. Delivery may be retried without creating a duplicate effect. | PLAN §§6–9, 13; Q-10 |
 | BR-16 | An availability window must have a valid time range. Overlaps are resolved under an explicit policy before planning uses the resulting availability. | PLAN §§4, 7; Q-05 |
@@ -46,4 +46,6 @@ Failure of any applicable hard rule makes an option infeasible. The explanation 
 | SC-03 | Balance room load. | Mock rewards lower booked room minutes. |
 | SC-04 | Minimize schedule changes. | No equivalent scoring factor found. Mock instead also rewards earlier starts for recorded urgent/emergency priority. |
 
-The mock uses one planning date, an 08:00–18:00 procedure window, 30-minute candidate steps, a 30-minute post-case room buffer, half-open intervals and up to three proposals. It allows a procedure to end at 18:00 while its turnover extends past 18:00. It models no independent setup interval or availability windows, checks room buffers on both adjacent assignments, and uses procedure time for staff/equipment overlap. The backend foundation instead uses explicit case window instants and room downtime, and the UI case adapter converts morning/afternoon preferences to strict windows in Europe/Istanbul. Candidate ordering is chronological, with 30-minute steps and up to 20 candidates by default. These parameters require reconciliation before release. See Q-05 to Q-07 in [decisions for KROW](feature-coverage.md#decisions-for-krow).
+The prototype uses one planning date, an 08:00–18:00 procedure window, 30-minute candidate steps, a 30-minute post-case room buffer, half-open intervals, and up to three proposals. It allows turnover to extend past 18:00, checks adjacent room buffers, and uses procedure time for staff and equipment overlaps. It has no separate setup interval or configured availability windows.
+
+The backend uses explicit case-window instants and recorded room downtime. Its UI case adapter turns morning and afternoon preferences into strict windows in Europe/Istanbul. The backend returns room candidates in chronological order with a default 30-minute step and a limit of 20. Availability, buffer and ranking policies remain open under Q-05 to Q-07. [Open technical decisions](feature-coverage.md#open-technical-decisions)
