@@ -1,8 +1,9 @@
 # SurgiFlow – Frontend ⇄ Backend API contract (draft for gate G2)
 
-Proposed by the frontend so both sides can work in parallel. The UI already runs against a mock
-implementation of exactly this contract (`src/api/mockApi.ts`). When the backend implements these
-endpoints, set `VITE_USE_MOCKS=false` and the UI switches to the real API with no screen changes.
+Originally proposed by the frontend so both sides could work in parallel. The UI runs against a mock
+implementation of this contract (`src/api/mockApi.ts`). The real HTTP adapter now maps some calls to
+existing backend routes; see `../docs/Frontend_Backend_Integration_Matrix.md` for the current source
+mapping and runtime verification status. Several contract endpoints are still not implemented.
 
 Base URL: `http://localhost:8080/api/v1` · JSON everywhere · Auth: `Authorization: Bearer <token>`
 
@@ -24,6 +25,9 @@ Date-times are **local ISO strings without time zone**: `"2026-12-07T08:30"`. Da
 | 409 | `STALE_PROPOSAL` | Approval re-check found a conflict (room/staff/equipment taken meanwhile) |
 
 ## Endpoints
+
+> This table describes the frontend's target contract. It is not a claim that each endpoint exists.
+> The current source-level adapter mappings and known limitations are recorded in the integration matrix.
 
 | Method | Path | Roles | Request | Response |
 |---|---|---|---|---|

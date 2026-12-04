@@ -304,8 +304,121 @@ paths:
           description: Case or room not found
         '409':
           description: Room, case, or downtime conflict
+  /assignments:
+    get:
+      summary: List scheduled room assignments
+      description: With date supplied, returns assignments overlapping that calendar day in Europe/Istanbul. Without date, returns all assignments in start-time order.
+      operationId: listAssignments
+      parameters:
+        - name: date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+          example: '2026-12-10'
+      responses:
+        '200':
+          description: Room-only assignments. Staff, equipment, turnover buffer, and audit data are not part of this backend model yet.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FrontendAssignment'
+  /ui/cases:
+    get:
+      summary: List cases using the frontend case shape
+      operationId: listFrontendCases
+      responses:
+        '200':
+          description: Frontend-shaped cases
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FrontendCase'
+    post:
+      summary: Create a case using the frontend case shape
+      operationId: createFrontendCase
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FrontendCreateCaseRequest'
+      responses:
+        '201':
+          description: Frontend-shaped case created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FrontendCase'
+  /ui/cases/{id}:
+    get:
+      summary: Retrieve a case using the frontend case shape
+      operationId: getFrontendCase
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Frontend-shaped case
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FrontendCase'
+        '404':
+          description: Case not found
 components:
   schemas:
+    FrontendCreateCaseRequest:
+      type: object
+      required: [procedure, surgeonId, priority, durationMin, requiredCapabilities, requiredEquipmentTypes, preferredDate, preferredWindow]
+      properties:
+        procedure: { type: string }
+        surgeonId: { type: string }
+        priority: { type: string, enum: [ELECTIVE, URGENT, EMERGENCY] }
+        durationMin: { type: integer, minimum: 1 }
+        requiredCapabilities:
+          type: array
+          items: { type: string }
+        requiredEquipmentTypes:
+          type: array
+          items: { type: string }
+        preferredDate: { type: string, format: date }
+        preferredWindow: { type: string, enum: [MORNING, AFTERNOON, ANY] }
+        notes: { type: string }
+    FrontendCase:
+      allOf:
+        - $ref: '#/components/schemas/FrontendCreateCaseRequest'
+        - type: object
+          required: [id, code, requestedById, status, createdAt]
+          properties:
+            id: { type: string, format: uuid }
+            code: { type: string }
+            requestedById: { type: string }
+            status: { type: string, enum: [SUBMITTED, SCHEDULED, CANCELLED] }
+            createdAt: { type: string, format: date-time }
+    FrontendAssignment:
+      type: object
+      required: [id, caseId, roomId, start, end, turnoverEnd, staffIds, equipmentIds, status, version]
+      properties:
+        id: { type: string, format: uuid }
+        caseId: { type: string, format: uuid }
+        roomId: { type: string, format: uuid }
+        start: { type: string, format: date-time }
+        end: { type: string, format: date-time }
+        turnoverEnd: { type: string, format: date-time, description: Currently equal to end; no turnover buffer is modeled. }
+        staffIds: { type: array, items: { type: string }, description: Empty until team assignment is implemented. }
+        equipmentIds: { type: array, items: { type: string }, description: Empty until equipment assignment is implemented. }
+        status: { type: string, enum: [APPROVED] }
+        version: { type: integer, description: Placeholder; optimistic versioning is not implemented. }
     CreateSurgeryCaseRequest:
       type: object
       required: [requesterReference, priority, expectedDurationMinutes, requestedWindowStart, requestedWindowEnd, requiredCapabilities]
