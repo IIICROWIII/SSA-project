@@ -33,34 +33,20 @@ SurgiFlow is a decision-support system that will:
 | Nursing staff | Visibility into room allocation and the time blocked for turnover. | A user group in PLAN §1. The role that records readiness remains open. |
 | Department administrator | Operational visibility, utilization and accountable changes. | A user group in PLAN §1. The frontend grants access to the Resources screen. Edit rights and report entitlements remain open. |
 
-The team lead validates policy at G1–G3. The frontend owner reconciles UI behavior with the agreed contract. The business analyst keeps requirements and acceptance criteria aligned. Oudai verifies actual API behavior and returns evidence for traceability.
-
 ## 5.4 Fact-Finding and Requirements Analysis
 
 ### Fact-finding and evidence
 
 | Technique | Material and finding | Evidentiary limit |
 |---|---|---|
-| Document review | ANN identifies the required analysis sections and techniques. PLAN §§1, 4–8 and 13 establish the problem, constraints, needs and proposed acceptance outcomes. | Course instructions and a team design proposal. |
-| Document and repository review | API (draft), frontend code, synthetic fixtures and 13 UX figures establish the demo behavior. BE’s OpenAPI, controllers, DTOs, use cases and migrations describe the initial room-booking implementation. See [feature evidence](feature-coverage.md). | Static inspection and existing UX captures. No server or database execution for this contribution. |
-| Preliminary artifact review | PRE includes draft requirements, diagrams, an in-process mock suite and a historical run report. Its examples suggested checks for stale approval, safe denial logging and resource suitability. | Historical mock evidence only. The run used a different commit and was not repeated for this contribution. |
-| Stakeholder fieldwork | Interview, survey and observation evidence was unavailable. | No clinical stakeholder sign-off or real-hospital process measurements are claimed. |
+| Document review | PLAN §§1, 4–8 and 13 establish the problem, scope, constraints and proposed acceptance outcomes. | Design intent. Clinical workflow and operational impact have not been measured. |
+| Repository and interface review | The frontend target contract, synthetic fixtures and UX models describe the prototype. Backend OpenAPI, controllers, migrations and the G2 integration record establish the current room-only scheduling scope. See [feature coverage](feature-coverage.md). | Static source and UX evidence. The [verification summary](../Verification_Summary.md#source-level-readiness) records no successful live verification. |
 
-The [fishbone](diagrams/01-fishbone.svg) organizes possible causes derived from the design brief. The team should treat the causes as hypotheses during review.
-
-### Requirements review with the team lead
-
-Use this checklist for the review with KROW. The checks and decisions are pending. Record the date, reviewer, decision and affected requirement or criterion in the [decision register](feature-coverage.md#decisions-for-krow) after the review takes place.
-
-- [ ] Confirm which PLAN Must outcomes ship. Identify the release scope for broader resource maintenance, case or booking changes, and readiness.
-- [ ] Confirm who can set clinical priority, maintain resources, modify cases and record readiness, and which reads each role can perform.
-- [ ] Agree planning windows, resource eligibility, turnover and overlap boundaries, and the precedence between room downtime and existing bookings.
-- [ ] Agree the frontend/backend route and error mappings, the behavior for stale approvals, and the audit and outbox requirements.
-- [ ] Review the pending acceptance outcomes with Oudai and identify the repository revision and execution evidence needed to sign off each gap.
+No interviews, surveys, field observations or clinical reviews were used as evidence. The [fishbone](diagrams/01-fishbone.svg) records plausible causes from the design brief as hypotheses.
 
 ### Functional requirements
 
-**Must** marks the recommended MVP or a PLAN §13 Must outcome. **Planned** marks a documented target whose release treatment needs confirmation. **Should** marks a lower-priority acceptance or reporting item. Open release decisions appear in [the decision register](feature-coverage.md#decisions-for-krow).
+**Must** marks the recommended MVP or a PLAN §13 Must outcome. **Planned** marks a documented target whose release treatment needs confirmation. **Should** marks a lower-priority acceptance or reporting item. Release scope and unresolved design choices are listed under [open technical decisions](feature-coverage.md#open-technical-decisions).
 
 | ID | Requirement | Priority | PLAN basis |
 |---|---|---|---|
@@ -79,7 +65,7 @@ Use this checklist for the review with KROW. The checks and decisions are pendin
 | FR-13 | Commit the booking and its associated outbox event atomically. Preserve pending notification events across retry and avoid duplicate effective delivery. | Must for atomic event write in the selected design; Should for retry acceptance | §§6, 8–9, 13 |
 | FR-14 | Provide authorized daily schedule and operational reporting, including utilization and exception summaries within the approved release scope. | Should for extended reporting; FR-09 governs approved schedule visibility | §4, Recommended MVP |
 | FR-15 | Maintain room, staff, equipment and valid availability windows under authorized operations, with an explicit policy for overlapping windows. | Planned; registry is MVP | §§4, 7, 11A |
-| FR-16 | Support authorized case updates and modification of published assignments under the agreed lifecycle. Recheck the constraints affected by allocation changes and record them. | PLAN §13 Must outcome says “cancel or modify”; confirm the modification release boundary | §§4, 8–9, 13 |
+| FR-16 | Support authorized case updates and modification of published assignments under the agreed lifecycle. Recheck the constraints affected by allocation changes and record them. | PLAN §13 cancel-or-modify acceptance. Modification release scope is open (Q-04). | §§4, 8–9, 13 |
 | FR-17 | Record turnover and readiness and release a room only after applicable checks succeed, under agreed permissions and transitions. | Planned; buffer enforcement is covered by FR-11 | §§4, 9, 11A |
 
 ### Non-functional requirements
@@ -92,8 +78,8 @@ Use this checklist for the review with KROW. The checks and decisions are pendin
 | NFR-04 | Make workflow changes auditable with actor, action, target, time and change summary. | Correlate accepted changes and denied approvals with safe dated records. |
 | NFR-05 | Provide readable field, conflict and ranking feedback and allow core operations by keyboard. | Human walkthrough of validation, no-option and stale states after UI integration. |
 | NFR-06 | Keep committed notification events recoverable without duplicate effective delivery. | Record persisted pending state and recovery evidence for the Should scenario. |
-| NFR-07 | Preserve the documented module boundaries and keep domain rules independent of UI and storage details. | Team lead’s source and architecture review. |
+| NFR-07 | Preserve the documented module boundaries and keep domain rules independent of UI and storage details. | Compare source dependencies with the planned architecture. |
 | NFR-08 | Support troubleshooting through meaningful errors, structured logs, correlation IDs and health evidence as planned. | Inspect the deployed behavior and sanitized diagnostic records. |
 | NFR-09 | Support repeatable verification with representative synthetic seed data and traceable acceptance criteria. | Record a repeatable clean setup and attach dated evidence to the matrix. |
 
-The sources give no performance or uptime target. The [decision register](feature-coverage.md#decisions-for-krow) records open policies and parameters. The [business rules](business-rules.md) distinguish hard feasibility conditions from soft scoring preferences.
+The sources give no performance or uptime target. The [business rules](business-rules.md) distinguish hard feasibility constraints from soft scoring preferences.

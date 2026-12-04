@@ -1,6 +1,6 @@
 # User stories
 
-Roles in these stories follow PLAN and the draft contract. Role-dependent details are recorded in the [decision register](feature-coverage.md#decisions-for-krow). Acceptance criteria are defined in the [traceability matrix](traceability-matrix.md).
+These stories describe target capabilities. Role boundaries follow PLAN and the frontend target contract. See [open technical decisions](feature-coverage.md#open-technical-decisions) for unresolved permissions and the [traceability matrix](traceability-matrix.md) for acceptance criteria.
 
 | ID | Story | Use case | Acceptance |
 |---|---|---|---|

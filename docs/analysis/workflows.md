@@ -1,4 +1,6 @@
-# Analysis figures and workflow reconciliation
+# Analysis workflows and diagrams
+
+The UML activities and logical data flows model target behavior. The [feature coverage matrix](feature-coverage.md) identifies the subset supported by the current room-only backend.
 
 ## Report figures
 
@@ -14,7 +16,7 @@
 | [08 DFD Level 1](diagrams/08-dfd-level-1.svg) | §5.6 · process 3.0 decomposed into candidate filtering, ranking and approval | [Python source](diagrams/render_analysis.py) |
 | [09 Decision tables](diagrams/09-decision-tables.svg) | §5.6 · original and reduced rules for feasibility and approval | [Markdown tables](decision-tables.md), [Python source](diagrams/render_analysis.py) |
 
-Export UML with Java, PlantUML and Graphviz (`dot` on PATH), then run the Python 3.10+ source from the repository root. The Python source also adds an explicit white background to the UML SVGs for report import. The delivered UML was rendered with PlantUML 1.2025.4. [PlantUML activity notation](https://plantuml.com/activity-diagram-beta)
+Regenerate the figures with Java, PlantUML 1.2025.4, Graphviz (`dot` on PATH) and Python 3.10+. The Python generator also applies a white background to the UML SVGs for document import. [PlantUML activity notation](https://plantuml.com/activity-diagram-beta)
 
 ```powershell
 $plantUmlJar = 'C:\path\to\plantuml.jar'
@@ -22,25 +24,25 @@ java -jar $plantUmlJar -charset UTF-8 -failfast2 -tsvg 'docs/analysis/diagrams/*
 python docs/analysis/diagrams/render_analysis.py
 ```
 
-Use portrait pages for the UML figures and landscape pages for the fishbone and DFDs. For print, the split Level 0 and Level 1 PNGs keep flow labels larger than the overview versions. The separate feasibility and approval PNGs fit on portrait pages. The DFD labels use plain SVG text above the arrows for compatibility with report importers.
+The DFD labels use plain SVG text above the arrows for compatibility with document importers.
 
 ## Case creation and submission
 
-UC-01 follows PLAN §6 intake and the draft form: the user submits case details and resource needs, SurgiFlow checks authorization and validates the request, and a valid save returns a synthetic case code and submitted state. Field errors allow correction and another attempt. Permission and save failures return distinct outcomes. The [surgeon user flow](../ux/02-User-flow-Surgeon.png), [intake wireframe](../ux/08-Wireframe-D-New-case.png) and [validation capture](../ux/11-Screenshot-New-case-validation.png) show the matching user journey. “Waiting” is the display label for `SUBMITTED`. The backend UI adapter maps its internal `REQUESTED` status to that label’s `SUBMITTED` value. The UX path continues to cancellation or scheduling; UC-05 and UC-04 cover those business outcomes. Clinical priority authority and lifecycle remain under Q-02 to Q-04.
+UC-01 covers case entry, authorization, validation and confirmation under PLAN §6. Invalid fields can be corrected and resubmitted. The current UI case adapter maps `REQUESTED` to `SUBMITTED`, shown as “Waiting”. Clinical priority authority and lifecycle remain open under Q-02 to Q-04. The prototype shows the entry and validation states. [Surgeon flow](../ux/02-User-flow-Surgeon.png), [intake wireframe](../ux/08-Wireframe-D-New-case.png), [validation capture](../ux/11-Screenshot-New-case-validation.png)
 
 ## Proposal generation and ranking
 
-UC-03 models PLAN §§5–6. An eligible case is evaluated using case requirements, a planning window, resource availability and existing allocations. Hard-rule failures produce reasons. Feasible combinations proceed to ranking and explanation. Zero feasible options are a valid result; identity, case-state and planning-data failures are errors. The [scheduler flow](../ux/01-User-flow-Scheduler.png), [case detail wireframe](../ux/07-Wireframe-C-Case-detail.png) and [proposal capture](../ux/10-Screenshot-Proposals.png) show the front-end interactions. A different planning day, suggested as user-facing recovery in the UX flow, requires an eligible case date or an approved change workflow. The mock uses the case’s preferred date and exposes no edit action. Q-04 to Q-07 cover these assumptions and the final explanation policy.
+UC-03 evaluates a case against the planning window, resource availability and existing allocations before ranking feasible options. An empty feasible set returns reasons. Identity, case-state and planning-data failures return errors. The prototype includes ranking and score explanations. The current HTTP adapter displays room-only feasibility results. Q-04 to Q-07 cover lifecycle, planning inputs and ranking policy. [Scheduler flow](../ux/01-User-flow-Scheduler.png), [case detail wireframe](../ux/07-Wireframe-C-Case-detail.png), [prototype proposal capture](../ux/10-Screenshot-Proposals.png)
 
 ## Booking approval and confirmation
 
-UC-04 separates selection, authorization, eligibility, current feasibility and commit. A successful confirmation follows the assignment, case change and booking event commit. Draft UX shows a stale warning and offers regeneration, and board visibility follows a successful approval. PLAN allows rejection or recalculation of stale proposals and only permits approved assignments to be published. Q-08 to Q-10 record the response, publication and audit decisions. The [stale capture](../ux/12-Screenshot-Stale-proposal.png) and [board capture](../ux/09-Screenshot-OR-board.png) show the matching visible states.
+UC-04 separates selection, authorization, current feasibility and commit. Confirmation follows the atomic assignment, case change and booking event write in the target design. PLAN permits rejection or recalculation of stale proposals. Q-08 to Q-10 cover conflict recovery, publication and audit. The captures illustrate prototype behavior. [Stale proposal](../ux/12-Screenshot-Stale-proposal.png), [OR board](../ux/09-Screenshot-OR-board.png)
 
-The [navigation map](../ux/03-Navigation-map.png) represents screen permissions. UC-02 follows the draft data access for the resource registry, which other authenticated screens also call. In the use case diagram, the amber group marks UC-09, UC-10 and UC-11 as pending authorization. Actor links appear only where PLAN or the frontend draft provides an association. The [frontend architecture figure](../ux/04-Frontend-architecture.png) covers the client and the proposed connection to Spring Boot and PostgreSQL. The [login wireframe](../ux/05-Wireframe-A-Login.png), [board wireframe](../ux/06-Wireframe-B-OR-board.png) and [login capture](../ux/13-Screenshot-Login.png) support the actor and view context. The modeled workflows are target behavior. [Contract differences](feature-coverage.md#frontend-and-backend-contract-differences) identify where current server source differs from the UML and UX. See the [outstanding design deliverables](report-checklist.md#outstanding-team-requirements) for §5.7 and §5.8 coordination.
+The UML actor links reflect PLAN and the frontend target contract. The amber group marks authorization as pending for UC-09 to UC-11. Screen permissions in the UX navigation map describe the client. The backend verification state is recorded in the contract comparison. [Navigation map](../ux/03-Navigation-map.png), [contract differences](feature-coverage.md#frontend-and-backend-contract-differences)
 
 ## DFD scope and balance
 
-This logical DFD models intake, cancellation, scheduling, reads, and the resource registration and room-block writes visible in backend source. It includes booking-event recording as target behavior. Case and schedule reads, registry and downtime reads, and audit queries go through 4.0. Registration and room-block writes go through 5.0. The shared D3 store makes those facts available to 3.0 and its children. Level 1 decomposes 3.0 only.
+The logical DFD models intake, cancellation, scheduling, reads, resource registration and room blocks. It includes target booking-event recording. Process 4.0 handles case, schedule, resource, downtime and audit queries. Process 5.0 writes registration and room blocks to D3, which supplies planning data to 3.0. Level 1 decomposes 3.0 only.
 
 | Planned scope kept outside this DFD slice | Where to review |
 |---|---|
