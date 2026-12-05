@@ -1,0 +1,645 @@
+{
+  "info": {
+    "_postman_id": "7607ec29-e028-44e6-bf42-05f559dff25b",
+    "name": "SurgiFlow API Verification",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60737876",
+    "_collection_link": "https://go.postman.co/collection/60737876-7607ec29-e028-44e6-bf42-05f559dff25b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Backend is UP\", function () {",
+              "    pm.expect(pm.response.json().status).to.eql(\"UP\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/actuator/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "actuator",
+            "health"
+          ]
+        },
+        "description": "Generated from cURL: curl http://localhost:8080/actuator/health"
+      },
+      "response": []
+    },
+    {
+      "name": "List Operating Rooms",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an array\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/operating-rooms",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "operating-rooms"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Staff Members",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an array\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/staff-members",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "staff-members"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List cases",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"List Cases should return 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/cases",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "cases"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Nonexistent Case",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Surgery case not found\", function () {",
+              "    pm.expect(pm.response.json().title).to.eql(\"Surgery case not found\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/cases/9392522b-a856-4bb4-9e01-2caee98072e2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "cases",
+            "9392522b-a856-4bb4-9e01-2caee98072e2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Case",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Case ID exists\", function () {",
+              "    pm.expect(pm.response.json().id).to.be.a(\"string\").and.not.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Case priority is NORMAL\", function () {",
+              "    pm.expect(pm.response.json().priority).to.eql(\"NORMAL\");",
+              "});",
+              "",
+              "if (pm.response.code === 201 && pm.response.json().id) {",
+              "    pm.collectionVariables.set(\"caseId\", pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"requesterReference\": \"TEST-CASE-001\",\r\n  \"priority\": \"NORMAL\",\r\n  \"expectedDurationMinutes\": 90,\r\n  \"requestedWindowStart\": \"2026-12-15T08:00:00Z\",\r\n  \"requestedWindowEnd\": \"2026-12-15T12:00:00Z\",\r\n  \"requiredCapabilities\": [\r\n    \"GENERAL_SURGERY\"\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/cases",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "cases"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Case by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Case ID matches\", function () {",
+              "    pm.expect(pm.response.json().id)",
+              "        .to.eql(pm.collectionVariables.get(\"caseId\"));",
+              "});",
+              "",
+              "pm.test(\"Case priority is NORMAL\", function () {",
+              "    pm.expect(pm.response.json().priority).to.eql(\"NORMAL\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/cases/{{caseId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "cases",
+            "{{caseId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Schedule Candidates",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Case ID matches\", function () {",
+              "    pm.expect(pm.response.json().caseId)",
+              "        .to.eql(pm.collectionVariables.get(\"caseId\"));",
+              "});",
+              "",
+              "pm.test(\"Candidates is an array\", function () {",
+              "    pm.expect(pm.response.json().candidates)",
+              "        .to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Excluded rooms is an array\", function () {",
+              "    pm.expect(pm.response.json().excludedRooms)",
+              "        .to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/cases/{{caseId}}/schedule-candidates",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "cases",
+            "{{caseId}}",
+            "schedule-candidates"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Operating Room",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Room ID exists\", function () {",
+              "    pm.expect(pm.response.json().id).to.be.a(\"string\").and.not.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Room code is correct\", function () {",
+              "    pm.expect(pm.response.json().roomCode).to.eql(\"OR-002\");",
+              "});",
+              "",
+              "pm.test(\"Room is active\", function () {",
+              "    pm.expect(pm.response.json().active).to.eql(true);",
+              "});",
+              "",
+              "if (pm.response.code === 201) {",
+              "    pm.collectionVariables.set(\"roomId\", pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"roomCode\": \"OR-002\",\r\n  \"name\": \"Operating Room 1\",\r\n  \"location\": \"Floor 1\",\r\n  \"capabilities\": [\r\n    \"GENERAL_SURGERY\"\r\n  ],\r\n  \"active\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/operating-rooms",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "operating-rooms"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Schedule Assignment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Assignment ID exists\", function () {",
+              "    pm.expect(pm.response.json().id).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Case ID matches\", function () {",
+              "    pm.expect(pm.response.json().caseId)",
+              "        .to.eql(pm.collectionVariables.get(\"caseId\"));",
+              "});",
+              "",
+              "pm.test(\"Room ID is correct\", function () {",
+              "    pm.expect(pm.response.json().roomId)",
+              "        .to.eql(\"571467d5-d5fb-4454-9d8d-a9fff029c2db\");",
+              "});",
+              "",
+              "if (pm.response.code === 201) {",
+              "    pm.collectionVariables.set(\"assignmentId\", pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"caseId\": \"{{caseId}}\",\r\n  \"roomId\": \"571467d5-d5fb-4454-9d8d-a9fff029c2db\",\r\n  \"startsAt\": \"2026-12-15T10:00:00Z\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/schedule-assignments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "schedule-assignments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Conflicting Schedule Assignment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Resource conflict is returned\", function () {",
+              "    pm.expect(pm.response.json().title)",
+              "        .to.eql(\"Resource conflict\");",
+              "});",
+              "",
+              "pm.test(\"Duplicate scheduling is rejected\", function () {",
+              "    pm.expect(pm.response.json().detail)",
+              "        .to.eql(\"The case is not awaiting scheduling.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"caseId\": \"{{caseId}}\",\r\n  \"roomId\": \"571467d5-d5fb-4454-9d8d-a9fff029c2db\",\r\n  \"startsAt\": \"2026-12-15T10:00:00Z\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/schedule-assignments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "schedule-assignments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Room Scheduling Conflict",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Resource conflict is returned\", function () {",
+              "    pm.expect(pm.response.json().title)",
+              "        .to.eql(\"Resource conflict\");",
+              "});",
+              "",
+              "pm.test(\"Overlapping room booking is rejected\", function () {",
+              "    pm.expect(pm.response.json().detail)",
+              "        .to.eql(\"The selected room already has an overlapping scheduled case.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"caseId\": \"{{caseId}}\",\r\n  \"roomId\": \"571467d5-d5fb-4454-9d8d-a9fff029c2db\",\r\n  \"startsAt\": \"2026-12-15T10:00:00Z\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/schedule-assignments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "schedule-assignments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Staff Member",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Staff ID exists\", function () {",
+              "    pm.expect(pm.response.json().id).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Staff code is correct\", function () {",
+              "    pm.expect(pm.response.json().staffCode).to.eql(\"ST-002\");",
+              "});",
+              "",
+              "pm.test(\"Role is SURGEON\", function () {",
+              "    pm.expect(pm.response.json().role).to.eql(\"SURGEON\");",
+              "});",
+              "",
+              "pm.test(\"Staff member is active\", function () {",
+              "    pm.expect(pm.response.json().active).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"staffCode\": \"ST-002\",\r\n    \"name\": \"Test Surgeon\",\r\n    \"role\": \"SURGEON\",\r\n    \"capabilities\": [\r\n        \"GENERAL_SURGERY\"\r\n    ],\r\n    \"active\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/staff-members",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "staff-members"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "caseId",
+      "value": ""
+    },
+    {
+      "key": "roomId",
+      "value": ""
+    },
+    {
+      "key": "assignmentId",
+      "value": ""
+    }
+  ]
+}
