@@ -1,0 +1,843 @@
+{
+  "info": {
+    "name": "SurgiFlow API Verification",
+    "description": "Source-informed integration checks. Uses synthetic records only. Current source-backed routes are probed; auth and audit remain known missing routes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "runId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "roomId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "blockStart",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "blockEnd",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "positiveStart",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "positiveEnd",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "blockedCaseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "positiveCaseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "candidateRoomId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "candidateStart",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "assignmentId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Health returns UP\",function(){pm.response.to.have.status(200);pm.expect(pm.response.json().status).to.eql(\"UP\");});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Rooms and downtime",
+      "item": [
+        {
+          "name": "Create verification room",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomCode\": \"API-{{runId}}\",\n  \"name\": \"Verification Room\",\n  \"location\": \"Synthetic Test Wing\",\n  \"capabilities\": [\n    \"GENERAL_SURGERY\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/operating-rooms"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const n=Date.now();pm.collectionVariables.set(\"runId\",String(n));const s=new Date();s.setUTCDate(s.getUTCDate()+14);s.setUTCHours(8,0,0,0);const e=new Date(s.getTime()+4*60*60*1000);const p=new Date(s.getTime()+24*60*60*1000);const pe=new Date(p.getTime()+4*60*60*1000);pm.collectionVariables.set(\"blockStart\",s.toISOString());pm.collectionVariables.set(\"blockEnd\",e.toISOString());pm.collectionVariables.set(\"positiveStart\",p.toISOString());pm.collectionVariables.set(\"positiveEnd\",pe.toISOString());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function(){pm.response.to.have.status(201);});",
+                  "const b=pm.response.json();pm.expect(b.id).to.be.a(\"string\");pm.collectionVariables.set(\"roomId\",b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List rooms",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/operating-rooms"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function(){pm.response.to.have.status(200);});",
+                  "pm.expect(pm.response.json()).to.be.an(\"array\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create synthetic downtime",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startsAt\": \"{{blockStart}}\",\n  \"endsAt\": \"{{blockEnd}}\",\n  \"reason\": \"MAINTENANCE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/operating-rooms/{{roomId}}/unavailability"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function(){pm.response.to.have.status(201);});",
+                  "pm.collectionVariables.set(\"downtimeId\",pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List room downtime",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/operating-rooms/{{roomId}}/unavailability"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function(){pm.response.to.have.status(200);});",
+                  "pm.expect(pm.response.json().some(x=>x.id===pm.collectionVariables.get(\"downtimeId\"))).to.eql(true);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Staff and equipment",
+      "item": [
+        {
+          "name": "Create synthetic staff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"staffCode\": \"STAFF-{{runId}}\",\n  \"role\": \"SURGEON\",\n  \"capabilities\": [\n    \"GENERAL_SURGERY\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/staff-members"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function(){pm.response.to.have.status(201);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List staff",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/staff-members"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function(){pm.response.to.have.status(200);});",
+                  "pm.expect(pm.response.json()).to.be.an(\"array\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create synthetic equipment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"equipmentCode\": \"EQ-{{runId}}\",\n  \"equipmentType\": \"ANESTHESIA_MACHINE\",\n  \"capabilities\": [\n    \"ANESTHESIA\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/equipment-items"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function(){pm.response.to.have.status(201);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List equipment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/equipment-items"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function(){pm.response.to.have.status(200);});",
+                  "pm.expect(pm.response.json()).to.be.an(\"array\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Aggregated resources",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/resources"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function(){pm.response.to.have.status(200);});",
+                  "const b=pm.response.json();pm.expect(b.rooms).to.be.an(\"array\");pm.expect(b.staff).to.be.an(\"array\");pm.expect(b.equipment).to.be.an(\"array\");"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Cases",
+      "item": [
+        {
+          "name": "Create case in blocked window",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requesterReference\": \"postman-verification\",\n  \"priority\": \"NORMAL\",\n  \"expectedDurationMinutes\": 60,\n  \"requestedWindowStart\": \"{{blockStart}}\",\n  \"requestedWindowEnd\": \"{{blockEnd}}\",\n  \"requiredCapabilities\": [\n    \"GENERAL_SURGERY\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cases"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function(){pm.response.to.have.status(201);});",
+                  "pm.collectionVariables.set(\"blockedCaseId\",pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get backend case",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cases/{{blockedCaseId}}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function(){pm.response.to.have.status(200);});",
+                  "const b=pm.response.json();pm.expect(b).to.have.property(\"caseCode\");pm.expect(b).to.have.property(\"expectedDurationMinutes\");pm.expect(b).to.not.have.property(\"code\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create case in available window",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requesterReference\": \"postman-verification\",\n  \"priority\": \"NORMAL\",\n  \"expectedDurationMinutes\": 60,\n  \"requestedWindowStart\": \"{{positiveStart}}\",\n  \"requestedWindowEnd\": \"{{positiveEnd}}\",\n  \"requiredCapabilities\": [\n    \"GENERAL_SURGERY\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cases"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function(){pm.response.to.have.status(201);});",
+                  "pm.collectionVariables.set(\"positiveCaseId\",pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Schedule candidates and assignments",
+      "item": [
+        {
+          "name": "Candidates exclude downtime",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cases/{{blockedCaseId}}/schedule-candidates?stepMinutes=30&maxCandidates=20"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function(){pm.response.to.have.status(200);});",
+                  "const b=pm.response.json();pm.expect(b.candidates).to.be.an(\"array\");pm.expect(b.candidates.some(x=>x.roomId===pm.collectionVariables.get(\"roomId\"))).to.eql(false);pm.expect(b.excludedRooms.some(x=>x.roomId===pm.collectionVariables.get(\"roomId\"))).to.eql(true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Candidates include compatible room",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cases/{{positiveCaseId}}/schedule-candidates?stepMinutes=30&maxCandidates=20"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function(){pm.response.to.have.status(200);});",
+                  "const b=pm.response.json();pm.expect(b.candidates).to.be.an(\"array\").that.is.not.empty;const x=b.candidates[0];pm.collectionVariables.set(\"candidateRoomId\",x.roomId);pm.collectionVariables.set(\"candidateStart\",x.startsAt);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"caseId\": \"{{positiveCaseId}}\",\n  \"roomId\": \"{{candidateRoomId}}\",\n  \"startsAt\": \"{{candidateStart}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/schedule-assignments"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function(){pm.response.to.have.status(201);});",
+                  "pm.collectionVariables.set(\"assignmentId\",pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Case becomes scheduled",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cases/{{positiveCaseId}}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function(){pm.response.to.have.status(200);});",
+                  "pm.expect(pm.response.json().status).to.eql(\"SCHEDULED\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject duplicate assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"caseId\": \"{{positiveCaseId}}\",\n  \"roomId\": \"{{candidateRoomId}}\",\n  \"startsAt\": \"{{candidateStart}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/schedule-assignments"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Duplicate schedule returns 409\",function(){pm.response.to.have.status(409);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject assignment during downtime",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"caseId\": \"{{blockedCaseId}}\",\n  \"roomId\": \"{{roomId}}\",\n  \"startsAt\": \"{{blockStart}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/schedule-assignments"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Downtime conflict returns 409\",function(){pm.response.to.have.status(409);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Validation",
+      "item": [
+        {
+          "name": "Reject invalid case",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requesterReference\": \"\",\n  \"priority\": \"NORMAL\",\n  \"expectedDurationMinutes\": 0,\n  \"requestedWindowStart\": null,\n  \"requestedWindowEnd\": null,\n  \"requiredCapabilities\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cases"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid request returns 400\",function(){pm.response.to.have.status(400);});",
+                  "pm.test(\"Problem Details includes validation errors\",function(){const b=pm.response.json();pm.expect(b.title).to.eql(\"Request validation failed\");pm.expect(b.errors).to.be.an(\"object\");});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Frontend route probes and known gaps",
+      "item": [
+        {
+          "name": "Frontend list cases adapter route",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ui/cases"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Frontend expects 200 with an array\",function(){pm.response.to.have.status(200);pm.expect(pm.response.json()).to.be.an(\"array\");});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Backend UI-shaped case adapter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ui/cases"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function(){pm.response.to.have.status(200);});",
+                  "const b=pm.response.json();pm.expect(b).to.be.an(\"array\");if(b.length){pm.expect(b[0]).to.have.property(\"code\");pm.expect(b[0]).to.have.property(\"durationMin\");}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Known gap: frontend demo users route is not implemented",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/demo-users"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Demo-user route is still missing\",function(){pm.response.to.have.status(404);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Frontend schedule candidates route",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cases/{{blockedCaseId}}/schedule-candidates"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Candidate endpoint responds with its backend shape\",function(){pm.response.to.have.status(200);pm.expect(pm.response.json().candidates).to.be.an(\"array\");});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Frontend assignments list route",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/assignments"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Assignment list returns an array\",function(){pm.response.to.have.status(200);pm.expect(pm.response.json()).to.be.an(\"array\");});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Known gap: frontend audit route is not implemented",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/audit"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Audit route is still missing\",function(){pm.response.to.have.status(404);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam ArrowColor #344A60
+skinparam conditionStyle diamond
+skinparam activity {
+  BackgroundColor #EEF5F8
+  BorderColor #344A60
+  DiamondBackgroundColor #F7F3E7
+  DiamondBorderColor #344A60
+  StartColor #172C42
+  EndColor #172C42
+}
+title Case creation and submission · UC-01
+caption Draft requesters are surgeon and scheduler. Clinical priority authority is open (Q-02).
+
+|Requester|
+start
+:Enter and submit case details,\nrequirements and planning preference;
+|SurgiFlow|
+if (Session and submission\npermission valid?) then ([no])
+  :Deny submission;
+  stop
+else ([yes])
+endif
+if (Case fields and\npriority authority valid?) then ([no])
+  :Return field or permission feedback;
+  note right
+    The requester can correct the
+    case and submit again if permitted.
+  end note
+  stop
+else ([yes])
+endif
+:Save submitted case with synthetic code\nand record submission;
+if (Save succeeded?) then ([no])
+  :Report save failure;
+  stop
+else ([yes])
+endif
+|Requester|
+:Receive case confirmation;
+stop
+@enduml

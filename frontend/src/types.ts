@@ -108,6 +108,8 @@ export interface ProposalResult {
   generatedAt: string;
   proposals: Proposal[];
   rejections: Rejection[];
+  ranking?: 'SCORED' | 'FEASIBILITY_ONLY';
+  scopeNote?: string;
 }
 
 export interface AuditEvent {

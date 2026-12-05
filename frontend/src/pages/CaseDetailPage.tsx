@@ -85,6 +85,7 @@ export default function CaseDetailPage() {
   if (!detail.data) return null;
 
   const { c, assignment, audit } = detail.data;
+  const hasRankedScores = result?.ranking !== 'FEASIBILITY_ONLY';
   const surgeon = lookup.person(c.surgeonId);
   const canSchedule = can(user, 'schedule') && c.status === 'SUBMITTED';
   const canCancel = can(user, 'cancelCase') && (c.status === 'SUBMITTED' || c.status === 'SCHEDULED')
@@ -145,7 +146,7 @@ export default function CaseDetailPage() {
             <dl className="facts">
               <dt>Room</dt><dd><strong>{lookup.room(assignment.roomId)}</strong></dd>
               <dt>Time</dt><dd>{formatDate(assignment.start.slice(0, 10))}, {formatRange(assignment.start, assignment.end)}</dd>
-              <dt>Turnover until</dt><dd>{assignment.turnoverEnd.slice(11, 16)}</dd>
+              <dt>Turnover until</dt><dd>{assignment.turnoverEnd === assignment.end ? 'No buffer recorded' : assignment.turnoverEnd.slice(11, 16)}</dd>
               <dt>Team</dt><dd>{assignment.staffIds.map((sid) => <Chip key={sid}>{lookup.person(sid)?.name ?? sid}</Chip>)}</dd>
               <dt>Equipment</dt><dd>{assignment.equipmentIds.length ? assignment.equipmentIds.map((eid) => <Chip key={eid}>{lookup.equipment(eid)}</Chip>) : 'None'}</dd>
             </dl>
@@ -160,8 +161,10 @@ export default function CaseDetailPage() {
       {result && (
         <section className="proposals" aria-label="Proposals">
           <div className="section-head">
-            <h2>Ranked proposals</h2>
-            <p className="muted">Every option already passes all hard rules (room capability, staff qualification and availability, equipment, turnover buffer). The score only compares soft preferences.</p>
+            <h2>{hasRankedScores ? 'Ranked proposals' : 'Available room slots'}</h2>
+            <p className="muted">{hasRankedScores
+              ? 'Every option already passes all hard rules (room capability, staff qualification and availability, equipment, turnover buffer). The score only compares soft preferences.'
+              : result.scopeNote ?? 'Room activity, required capabilities, and recorded downtime are checked. Staff, equipment, existing bookings, and turnover are not checked.'}</p>
           </div>
 
           {result.proposals.length === 0 ? (
@@ -169,15 +172,15 @@ export default function CaseDetailPage() {
           ) : (
             <div className="proposal-grid">
               {result.proposals.map((p, i) => (
-                <article key={p.id} className={`card proposal ${i === 0 ? 'best' : ''}`}>
+                <article key={p.id} className={`card proposal ${hasRankedScores && i === 0 ? 'best' : ''}`}>
                   <header>
-                    <span className="rank">#{i + 1}{i === 0 && ' · Best match'}</span>
-                    <div className="score" aria-label={`Score ${p.score} out of 100`}>
+                    <span className="rank">{hasRankedScores ? `#${i + 1}${i === 0 ? ' · Best match' : ''}` : `Option ${i + 1}`}</span>
+                    {hasRankedScores && <div className="score" aria-label={`Score ${p.score} out of 100`}>
                       <strong>{p.score}</strong><small>/100</small>
-                    </div>
+                    </div>}
                   </header>
                   <h3>{lookup.room(p.roomId)} · {formatRange(p.start, p.end)}</h3>
-                  <div className="meter" aria-hidden><div style={{ width: `${p.score}%` }} /></div>
+                  {hasRankedScores && <div className="meter" aria-hidden><div style={{ width: `${p.score}%` }} /></div>}
                   <ul className="reasons">
                     {p.reasons.map((r) => <li key={r} className={r.startsWith('−') ? 'neg' : 'pos'}>{r}</li>)}
                   </ul>
