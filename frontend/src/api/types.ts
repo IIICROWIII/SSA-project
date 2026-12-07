@@ -3,12 +3,16 @@
 // Screens only talk to this interface, so switching to the real backend needs no screen changes
 // (Adapter / Ports-and-Adapters pattern on the frontend side).
 
-import type { Assignment, AuditEvent, NewCaseInput, Proposal, ProposalResult, Resources, SurgeryCase, User } from '../types';
+import type { Assignment, AuditEvent, NewCaseInput, Proposal, ProposalResult, Resources, StaffMember, StaffRole, SurgeryCase, User } from '../types';
 
 export interface SurgiFlowApi {
-  /** Users offered on the demo login screen. */
-  listDemoUsers(): Promise<User[]>;
-  login(email: string): Promise<{ user: User; token: string }>;
+  listUsers(): Promise<User[]>;
+  createUser(input: { name: string; email: string; password: string; role: User['role']; staffId?: string }): Promise<User>;
+  createStaffMember(input: { staffCode: string; role: Exclude<StaffRole, 'SCRUB_NURSE'>; capabilities: string[] }): Promise<StaffMember>;
+  bootstrapState(): Promise<{ required: boolean }>;
+  bootstrapAdmin(input: { name: string; email: string; password: string }): Promise<User>;
+  login(email: string, password: string): Promise<{ user: User; token: string; expiresAt?: string }>;
+  logout(): Promise<void>;
 
   listCases(): Promise<SurgeryCase[]>;
   getCase(id: string): Promise<SurgeryCase>;
@@ -19,7 +23,7 @@ export interface SurgiFlowApi {
   approveProposal(proposal: Proposal): Promise<Assignment>;
 
   listAssignments(date?: string): Promise<Assignment[]>;
-  getResources(): Promise<Resources>;
+  getResources(managementView?: boolean): Promise<Resources>;
   listAudit(entityId?: string): Promise<AuditEvent[]>;
 }
 

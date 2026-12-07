@@ -89,15 +89,21 @@ function validate(input: NewCaseInput) {
 }
 
 export const mockApi: SurgiFlowApi = {
-  async listDemoUsers() {
-    return delay(fx.users);
-  },
+  async listUsers() { return delay(fx.users); },
 
-  async login(email) {
+  async bootstrapState() { return delay({ required: false }); },
+  async bootstrapAdmin() { throw new ApiError(409, 'BOOTSTRAP_DISABLED', 'Initial account setup is available only in the real backend.'); },
+  async createUser() { throw new ApiError(501, 'NOT_IMPLEMENTED', 'Account management is available only in the real backend.'); },
+  async createStaffMember() { throw new ApiError(501, 'NOT_IMPLEMENTED', 'Staff management is available only in the real backend.'); },
+
+  async login(email, password) {
+    if (!password.trim()) throw new ApiError(400, 'VALIDATION_FAILED', 'Password is required.');
     const user = fx.users.find((u) => u.email.toLowerCase() === email.toLowerCase());
     if (!user) throw new ApiError(401, 'INVALID_LOGIN', 'No demo account with this e-mail.');
     return delay({ user, token: `mock-token-${user.id}` });
   },
+
+  async logout() { return delay(undefined); },
 
   async listCases() {
     requireUser();

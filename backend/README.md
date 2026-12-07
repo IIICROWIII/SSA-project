@@ -1,50 +1,36 @@
 # SurgiFlow Backend
 
-Backend foundation for the operating-room scheduling and resource coordination project.
+Spring Boot backend for operating-room scheduling and resource coordination.
 
-## Architecture boundary
+## Architecture
 
-This is a modular monolith using Clean / Hexagonal Architecture. Feature code is grouped by module (`cases`, then `resources`, `scheduling`, and `audit`). Each module separates its API, application use cases, domain rules, and infrastructure adapters. The domain does not depend on Spring or JPA.
+This is a modular monolith using Clean / Hexagonal Architecture. Feature code is grouped by module (`cases`, `resources`, `scheduling`, `identity`, and `audit`) with API, application, domain, and persistence layers. PostgreSQL is managed through Flyway migrations; Hibernate validates the schema.
 
-## Current foundation
+## Implemented
 
-- Spring Boot REST application and versioned `/api/v1` routes.
-- Case intake use case with domain validation and generated synthetic case codes.
-- PostgreSQL persistence through a repository port and JPA adapter.
-- Flyway schema migration; Hibernate validates rather than creates the schema.
-- Actuator health endpoint at `/actuator/health`.
-- PostgreSQL local service in `compose.yaml`.
+- Case intake and case lifecycle, including cancellation with a required reason.
+- Persistent users and roles; initial admin bootstrap; BCrypt password hashes; expiring, revocable bearer sessions.
+- Server-side role and case-scope checks for protected API routes.
+- Persistent audit records for authentication, account creation, case submission/cancellation, scheduling, and denied access.
+- Scheduling proposals that check room capability/activity, downtime, existing room bookings and turnover, a qualified surgeon, anesthesiologist and nurse, staff and equipment conflicts, and requested equipment. Approval locks selected resource records and rechecks conflicts transactionally.
+- PostgreSQL local service in `compose.yaml` and Actuator health endpoint.
 
-No real patient data belongs in this project. The case code is synthetic and the request stores no patient name, national ID, diagnosis, or treatment information. The requester field is a temporary project identifier; it must be sourced from authenticated identity when the team adds role-based access control.
+The scheduling model does not yet include staff shift calendars, leave, or working-hour rules. Staff records and assignments must use synthetic data only; do not enter patient-identifiable or clinical details.
 
-## Local prerequisites
+## Local prerequisites and run
 
 - JDK 21 or newer supported by the selected Spring Boot release.
-- Apache Maven 3.6.3 or newer.
-- Docker Desktop (for the local PostgreSQL container).
+- Apache Maven.
+- Docker Desktop for local PostgreSQL.
 
-The current workspace has Java 26 but Maven is not installed, so the application has not yet been built or run here.
+1. Start PostgreSQL: `docker compose up -d postgres`.
+2. Set the environment variables from `.env.example`; do not commit credentials.
+3. From this directory run `mvn spring-boot:run`.
+4. Open `http://localhost:8080/actuator/health`.
+5. Open the frontend. On a fresh database the login screen guides you through one-time administrator setup. Then create named accounts under **User accounts**.
 
-## Run locally
+## Authentication and accounts
 
-1. Start PostgreSQL: `docker compose up -d postgres`
-2. Set the four environment variables shown in `.env.example` in your terminal (do not commit real credentials).
-3. From this directory, run `mvn spring-boot:run`.
-4. Check `http://localhost:8080/actuator/health`.
+`GET /api/v1/auth/bootstrap-state` reports whether an administrator must be initialized. `POST /api/v1/auth/bootstrap` accepts `{name,email,password}` and succeeds only while there are no users. Passwords must have at least 12 characters with uppercase/lowercase letters, a number, and a symbol. `POST /api/v1/auth/login` accepts `{email,password}`. The response includes an eight-hour bearer token; only the hash of the token is stored. `POST /api/v1/auth/logout` revokes it. `GET` and `POST /api/v1/auth/users` are administrator-only; account creation accepts `{name,email,password,role,staffId?}`.
 
-## Initial API
-
-- `POST /api/v1/cases` — submit a surgery case request.
-- `GET /api/v1/cases/{id}` — retrieve a case by its UUID.
-- `POST /api/v1/operating-rooms` - register an operating room and its capabilities.
-- `GET /api/v1/operating-rooms` - list rooms ordered by room code.
-- `GET /api/v1/operating-rooms/{id}` - retrieve a room by its UUID.
-- `POST /api/v1/staff-members` and `GET /api/v1/staff-members` - register and list synthetic staff resources by code, role, and capabilities.
-- `POST /api/v1/equipment-items` and `GET /api/v1/equipment-items` - register and list equipment by synthetic code, type, and capabilities.
-- `POST /api/v1/operating-rooms/{roomId}/unavailability` and `GET /api/v1/operating-rooms/{roomId}/unavailability` - record and list room downtime; overlapping blocks are rejected.
-- `GET /api/v1/cases/{caseId}/schedule-candidates` - propose matching room/time slots, with optional `stepMinutes` (default 30) and `maxCandidates` (default 20).
-- `POST /api/v1/schedule-assignments` - commit one proposed case/room/time slot after a transactional room and downtime recheck; sets the case status to `SCHEDULED`.
-
-Candidate proposals check active-room state, required room capabilities, and recorded room downtime. Committing a slot locks the case and room, then rechecks room downtime and existing room assignments in one transaction. Staff and equipment assignments and their availability conflicts are the next scheduling increment.
-
-See `docs/api-contract.yaml` for the initial OpenAPI contract and `docs/backend-decisions.md` for current architectural choices and next implementation boundaries.
+Run Flyway migrations `V7` through `V11` by starting the updated backend against the existing project database. Existing demo data remains, but API requests now require a signed-in account.

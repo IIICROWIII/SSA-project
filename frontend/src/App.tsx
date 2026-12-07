@@ -10,6 +10,7 @@ import CasesPage from './pages/CasesPage';
 import LoginPage from './pages/LoginPage';
 import NewCasePage from './pages/NewCasePage';
 import ResourcesPage from './pages/ResourcesPage';
+import UsersPage from './pages/UsersPage';
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -35,7 +36,8 @@ export default function App() {
             <Route path="/cases/new" element={<RequirePermission permission="createCase"><NewCasePage /></RequirePermission>} />
             <Route path="/cases/:id" element={<CaseDetailPage />} />
             <Route path="/resources" element={<RequirePermission permission="viewResources"><ResourcesPage /></RequirePermission>} />
-            <Route path="/audit" element={<AuditPage />} />
+            <Route path="/audit" element={<RequirePermission permission="viewAudit"><AuditPage /></RequirePermission>} />
+            <Route path="/users" element={<RequirePermission permission="manageUsers"><UsersPage /></RequirePermission>} />
             <Route path="*" element={<Empty title="Page not found" />} />
           </Route>
         </Routes>

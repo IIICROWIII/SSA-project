@@ -1,75 +1,43 @@
-# SurgiFlow – Frontend ⇄ Backend API contract (draft for gate G2)
+# SurgiFlow frontend and backend API contract
 
-Originally proposed by the frontend so both sides could work in parallel. The UI runs against a mock
-implementation of this contract (`src/api/mockApi.ts`). The real HTTP adapter now maps some calls to
-existing backend routes; see `../docs/Frontend_Backend_Integration_Matrix.md` for the current source
-mapping and runtime verification status. Several contract endpoints are still not implemented.
+The UI can run against mock data (`src/api/mockApi.ts`) or the Spring Boot API (`src/api/httpApi.ts`). The HTTP adapter sends the signed-in user's bearer token on protected requests.
 
-Base URL: `http://localhost:8080/api/v1` · JSON everywhere · Auth: `Authorization: Bearer <token>`
+Base URL: `http://localhost:8080/api/v1`
 
-Date-times are **local ISO strings without time zone**: `"2026-12-07T08:30"`. Dates: `"2026-12-07"`.
+## Account setup and authentication
 
-## Error format (all endpoints)
+Users are stored in PostgreSQL `application_users`. Passwords are stored only as BCrypt hashes. On a fresh database, `GET /auth/bootstrap-state` returns `{ "required": true }`. Create the first administrator once through `POST /auth/bootstrap` with `{ "name", "email", "password" }`. Passwords must be at least 12 characters and include uppercase and lowercase letters, a number, and a symbol. Bootstrap is disabled after the first account is created.
 
-```json
-{ "code": "VALIDATION_FAILED", "message": "Some fields need attention.", "fieldErrors": { "durationMin": "Duration must be a positive number." } }
-```
+`POST /auth/login` accepts `{ "email", "password" }` and returns `{ "user", "token", "expiresAt" }`. Session tokens are random, expire after 8 hours, and only their SHA-256 hashes are stored. Send the token using `Authorization: Bearer <token>`. `POST /auth/logout` revokes the session. Administrators can list accounts with `GET /auth/users` and create accounts with `POST /auth/users` using `{ "name", "email", "password", "role", "staffId?" }`. Clinical roles must link to a matching active staff member. Roles: `ADMIN`, `SCHEDULER`, `SURGEON`, `ANESTHESIA`, `NURSE`.
 
-| HTTP | code | When |
-|---|---|---|
-| 400 | `VALIDATION_FAILED` | Invalid input; `fieldErrors` keyed by request field name |
-| 401 | `UNAUTHENTICATED` / `INVALID_LOGIN` | Missing/invalid token, unknown e-mail |
-| 403 | `FORBIDDEN` | Role not allowed (checked on the server, not only in the UI) |
-| 404 | `NOT_FOUND` | Unknown id |
-| 409 | `INVALID_TRANSITION` | Lifecycle rule broken (e.g. cancel a cancelled case) |
-| 409 | `STALE_PROPOSAL` | Approval re-check found a conflict (room/staff/equipment taken meanwhile) |
+## API routes
 
-## Endpoints
+All `/api/v1/**` endpoints require an active bearer session, except bootstrap state, bootstrap, and login. The server enforces role checks independently of the UI.
 
-> This table describes the frontend's target contract. It is not a claim that each endpoint exists.
-> The current source-level adapter mappings and known limitations are recorded in the integration matrix.
+| Method | Path | Access | Purpose |
+| --- | --- | --- | --- |
+| GET | `/auth/bootstrap-state` | Public | Check whether the first admin must be created |
+| POST | `/auth/bootstrap` | Public, once | Create the first admin account |
+| POST | `/auth/login` | Public | Sign in with email and password |
+| POST | `/auth/logout` | Signed-in users | Revoke current session |
+| GET/POST | `/auth/users` | ADMIN | List and create accounts |
+| GET | `/ui/cases` | Signed-in; surgeons see own cases | List cases |
+| GET | `/ui/cases/{id}` | Signed-in; surgeons see own cases | Get case details |
+| POST | `/ui/cases` | SURGEON, SCHEDULER | Submit a case |
+| POST | `/ui/cases/{id}/cancel` | SCHEDULER, owning SURGEON | Cancel with required reason |
+| GET | `/cases/{id}/schedule-candidates` | SCHEDULER | Generate ranked proposals |
+| POST | `/schedule-assignments` | SCHEDULER | Recheck and approve a room/time |
+| GET | `/assignments?date=YYYY-MM-DD` | Signed-in users | List active assignments |
+| GET | `/resources` | SCHEDULER, ADMIN | Full resource-management view |
+| GET | `/ui/resources` | Signed-in users | Operational resource summary for the board and case forms |
+| GET | `/operating-rooms`, `/staff-members`, `/equipment-items` | SCHEDULER, ADMIN | Read resource collections |
+| POST | `/operating-rooms`, `/staff-members`, `/equipment-items` | ADMIN | Register a room, staff member, or equipment item |
+| GET | `/audit?entityId=` | SCHEDULER, ADMIN | Read audit history |
 
-| Method | Path | Roles | Request | Response |
-|---|---|---|---|---|
-| GET | `/auth/demo-users` | public | – | `User[]` |
-| POST | `/auth/login` | public | `{ "email": string }` | `{ "user": User, "token": string }` |
-| GET | `/cases` | any | – | `SurgeryCase[]` |
-| GET | `/cases/{id}` | any | – | `SurgeryCase` |
-| POST | `/cases` | SURGEON, SCHEDULER | `NewCaseInput` | `SurgeryCase` (status `SUBMITTED`) |
-| POST | `/cases/{id}/cancel` | SCHEDULER, SURGEON (own case) | `{ "reason": string }` | `SurgeryCase` |
-| POST | `/cases/{id}/proposals` | SCHEDULER | – | `ProposalResult` |
-| POST | `/cases/{id}/assignments` | SCHEDULER | `Proposal` (as received) | `Assignment` — must re-check conflicts in the same transaction |
-| GET | `/assignments?date=YYYY-MM-DD` | any | – | `Assignment[]` (approved only) |
-| GET | `/resources` | any | – | `{ rooms, staff, equipment }` |
-| GET | `/audit?entityId=` | any | – | `AuditEvent[]` newest first |
+## Scheduling scope
 
-## Shapes
+Candidate checks include room capability and activity, room downtime, existing room bookings and turnover, a qualified surgeon, anesthesiologist and nurse, staff conflicts, and requested equipment. The backend does not yet model staff shift calendars, leave, or working-hour rules. Approval locks selected staff and equipment, then repeats conflict checks before writing. Scores compare room load and earlier times for urgent cases; proposals remain subject to human approval.
 
-The TypeScript source of truth is `src/types.ts`. Summary:
+## Error responses
 
-```ts
-User          { id, name, email, role: 'SCHEDULER'|'SURGEON'|'ANESTHESIA'|'NURSE'|'ADMIN', staffId? }
-SurgeryCase   { id, code, procedure, surgeonId, requestedById, priority: 'ELECTIVE'|'URGENT'|'EMERGENCY',
-                durationMin, requiredCapabilities: Capability[], requiredEquipmentTypes: string[],
-                preferredDate, preferredWindow: 'MORNING'|'AFTERNOON'|'ANY',
-                status: 'SUBMITTED'|'SCHEDULED'|'CANCELLED'|'COMPLETED', createdAt, notes? }
-NewCaseInput  { procedure, surgeonId, priority, durationMin, requiredCapabilities, requiredEquipmentTypes,
-                preferredDate, preferredWindow, notes? }
-Capability    'GENERAL'|'CARDIAC'|'ORTHO'|'NEURO'|'LAPAROSCOPIC'
-OperatingRoom { id, name, capabilities: Capability[], active }
-StaffMember   { id, name, role: 'SURGEON'|'ANESTHESIOLOGIST'|'SCRUB_NURSE', qualifications: Capability[], active }
-Equipment     { id, name, type, status: 'AVAILABLE'|'MAINTENANCE' }
-Assignment    { id, caseId, roomId, start, end, turnoverEnd, staffIds[], equipmentIds[], status: 'APPROVED'|'CANCELLED', version }
-Proposal      { id, caseId, roomId, start, end, staffIds[], equipmentIds[], score (0-100), reasons: string[] }
-ProposalResult{ caseId, generatedAt, proposals: Proposal[], rejections: { roomId, reason }[] }
-AuditEvent    { id, at, actorName, actorRole, action: 'CASE_SUBMITTED'|'ASSIGNMENT_APPROVED'|'CASE_CANCELLED',
-                entity: 'CASE'|'ASSIGNMENT'|'AUTH', entityId, summary }
-```
-
-## Scheduling rules the UI assumes (same as the architecture plan)
-
-- Operating day 08:00–18:00, candidate slots every 30 min, turnover buffer 30 min after each case.
-- Hard rules (never relaxed): room active + has all capabilities; surgeon free; a qualified anesthesiologist
-  and scrub nurse free; each required equipment type has a free AVAILABLE item; no overlap incl. turnover.
-- Soft scoring (explained in `reasons`): preferred window, early start for urgent/emergency, small idle gap, low room load.
-- Max 3 proposals, best per room first. `rejections` explains rooms that produced no option.
+Errors use Spring Problem Details. Common statuses are `400` invalid input, `401` missing/expired session or invalid credentials, `403` role/scope denied, `404` missing case/resource, and `409` conflicting lifecycle or scheduling state. Validation responses can include an `errors` object keyed by field name.

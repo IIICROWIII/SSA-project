@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestAttribute;
+import edu.istinye.surgiflow.identity.domain.ApplicationUser;
+import edu.istinye.surgiflow.shared.ApiAuthenticationInterceptor;
 
 @RestController
 @RequestMapping("/api/v1/cases/{caseId}/schedule-candidates")
@@ -19,7 +22,8 @@ public class ScheduleCandidateController {
     @GetMapping
     public ScheduleCandidateProposal propose(@PathVariable UUID caseId,
             @RequestParam(defaultValue = "30") int stepMinutes,
-            @RequestParam(defaultValue = "20") int maxCandidates) {
-        return proposeCandidates.propose(caseId, stepMinutes, maxCandidates);
+            @RequestParam(defaultValue = "20") int maxCandidates,
+            @RequestAttribute(ApiAuthenticationInterceptor.USER_ATTRIBUTE) ApplicationUser actor) {
+        return proposeCandidates.propose(caseId, stepMinutes, maxCandidates, actor);
     }
 }

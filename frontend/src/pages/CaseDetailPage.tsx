@@ -19,7 +19,8 @@ export default function CaseDetailPage() {
   const resources = useResources();
   const { lookup } = resources;
   const detail = useAsync(async () => {
-    const [c, assignments, audit] = await Promise.all([api.getCase(id), api.listAssignments(), api.listAudit(id)]);
+    const canReadAudit = user?.role === 'ADMIN' || user?.role === 'SCHEDULER';
+    const [c, assignments, audit] = await Promise.all([api.getCase(id), api.listAssignments(), canReadAudit ? api.listAudit(id) : Promise.resolve([])]);
     return { c, assignment: assignments.find((a) => a.caseId === id), audit };
   }, [id]);
 

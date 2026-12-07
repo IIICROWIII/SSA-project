@@ -56,7 +56,7 @@ export interface OperatingRoom {
   active: boolean;
 }
 
-export type StaffRole = 'SURGEON' | 'ANESTHESIOLOGIST' | 'SCRUB_NURSE';
+export type StaffRole = 'SURGEON' | 'ANESTHESIOLOGIST' | 'SCRUB_NURSE' | 'NURSE' | 'TECHNICIAN' | 'OTHER';
 
 export interface StaffMember {
   id: string;

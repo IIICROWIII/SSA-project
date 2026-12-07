@@ -5,7 +5,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-/** UI adapter for the room-only assignment supported by the current backend. */
+/** UI adapter for approved or cancelled scheduled assignments. */
 public record FrontendAssignmentResponse(
         UUID id,
         UUID caseId,
@@ -20,6 +20,8 @@ public record FrontendAssignmentResponse(
 ) {
     public static FrontendAssignmentResponse from(ScheduledRoomAssignment value) {
         return new FrontendAssignmentResponse(value.id(), value.caseId(), value.roomId(),
-                value.startsAt(), value.endsAt(), value.endsAt(), List.of(), List.of(), "APPROVED", 0);
+                value.startsAt(), value.endsAt(), value.turnoverEnd(),
+                value.staffIds().stream().map(UUID::toString).toList(),
+                value.equipmentIds().stream().map(UUID::toString).toList(), value.status().name(), 0);
     }
 }

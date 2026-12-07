@@ -8,6 +8,7 @@ const icons = {
   plus: 'M12 5v14M5 12h14',
   resources: 'M4 20V10l8-6 8 6v10h-5v-6H9v6z',
   audit: 'M12 7v5l3 3M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8m7 0a4 4 0 0 0 0-8m4 18v-2a4 4 0 0 0-3-3.87',
 };
 
 function Icon({ path }: { path: string }) {
@@ -43,7 +44,8 @@ export default function Layout() {
           <NavLink to="/cases" end><Icon path={icons.cases} /> Surgery cases</NavLink>
           {can(user, 'createCase') && <NavLink to="/cases/new"><Icon path={icons.plus} /> New case</NavLink>}
           {can(user, 'viewResources') && <NavLink to="/resources"><Icon path={icons.resources} /> Resources</NavLink>}
-          <NavLink to="/audit"><Icon path={icons.audit} /> Audit history</NavLink>
+          {can(user, 'viewAudit') && <NavLink to="/audit"><Icon path={icons.audit} /> Audit history</NavLink>}
+          {can(user, 'manageUsers') && <NavLink to="/users"><Icon path={icons.users} /> User accounts</NavLink>}
         </nav>
 
         <div className="sidebar-footer">

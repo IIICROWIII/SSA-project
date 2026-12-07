@@ -12,4 +12,5 @@ public interface SurgeryCaseRepository {
     List<SurgeryCase> findAll();
     Optional<SurgeryCase> findByIdForUpdate(UUID id);
     int markAsScheduled(UUID id);
+    int markAsCancelled(UUID id);
 }

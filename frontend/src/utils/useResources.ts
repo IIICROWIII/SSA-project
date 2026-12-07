@@ -4,8 +4,8 @@ import type { Resources } from '../types';
 import { useAsync } from './useAsync';
 
 /** Rooms, staff and equipment plus quick lookups by id (to show names instead of ids). */
-export function useResources() {
-  const state = useAsync<Resources>(() => api.getResources(), []);
+export function useResources(managementView = false) {
+  const state = useAsync<Resources>(() => api.getResources(managementView), [managementView]);
   const lookup = useMemo(() => {
     const r = state.data;
     return {

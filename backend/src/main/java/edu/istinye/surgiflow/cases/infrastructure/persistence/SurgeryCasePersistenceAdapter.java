@@ -50,6 +50,11 @@ public class SurgeryCasePersistenceAdapter implements SurgeryCaseRepository {
         }).orElse(0);
     }
 
+    @Override
+    public int markAsCancelled(UUID id) {
+        return repository.findByIdForUpdate(id).map(entity -> { entity.markCancelled(); return 1; }).orElse(0);
+    }
+
     private SurgeryCase toDomain(SurgeryCaseEntity entity) {
         return new SurgeryCase(
                 entity.getId(), entity.getCaseCode(), entity.getRequesterReference(), entity.getPriority(),

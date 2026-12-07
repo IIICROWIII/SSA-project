@@ -7,6 +7,11 @@ import edu.istinye.surgiflow.resources.staff.application.DuplicateStaffCodeExcep
 import edu.istinye.surgiflow.resources.equipment.application.DuplicateEquipmentCodeException;
 import edu.istinye.surgiflow.resources.availability.application.OverlappingRoomBlockException;
 import edu.istinye.surgiflow.scheduling.application.ScheduleConflictException;
+import edu.istinye.surgiflow.identity.application.BootstrapAlreadyCompletedException;
+import edu.istinye.surgiflow.identity.application.DuplicateAccountException;
+import edu.istinye.surgiflow.identity.application.InvalidCredentialsException;
+import edu.istinye.surgiflow.cases.application.CaseAccessDeniedException;
+import edu.istinye.surgiflow.cases.application.CaseLifecycleConflictException;
 import java.net.URI;
 import java.time.Instant;
 import java.util.Map;
@@ -46,11 +51,31 @@ public class ApiExceptionHandler {
     }
 
     @ExceptionHandler({DuplicateStaffCodeException.class, DuplicateEquipmentCodeException.class,
-            OverlappingRoomBlockException.class, ScheduleConflictException.class})
+            OverlappingRoomBlockException.class, ScheduleConflictException.class,
+            BootstrapAlreadyCompletedException.class, DuplicateAccountException.class,
+            CaseLifecycleConflictException.class})
     ProblemDetail handleResourceConflict(RuntimeException exception) {
         ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
         detail.setTitle("Resource conflict");
         detail.setType(URI.create("https://surgiflow.local/problems/resource-conflict"));
+        detail.setProperty("timestamp", Instant.now());
+        return detail;
+    }
+
+    @ExceptionHandler(CaseAccessDeniedException.class)
+    ProblemDetail handleCaseAccessDenied(CaseAccessDeniedException exception) {
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, exception.getMessage());
+        detail.setTitle("Forbidden");
+        detail.setProperty("code", "FORBIDDEN");
+        detail.setProperty("timestamp", Instant.now());
+        return detail;
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    ProblemDetail handleInvalidCredentials(InvalidCredentialsException exception) {
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
+        detail.setTitle("Invalid credentials");
+        detail.setProperty("code", "INVALID_CREDENTIALS");
         detail.setProperty("timestamp", Instant.now());
         return detail;
     }

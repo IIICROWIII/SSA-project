@@ -6,13 +6,13 @@ export const DAY_END_MIN = 18 * 60; // 18:00
 export const TURNOVER_MIN = 30; // cleaning + setup buffer after every case
 
 export function toMinutes(iso: string): number {
-  const time = iso.split('T')[1] ?? '00:00';
-  const [h, m] = time.split(':').map(Number);
-  return h * 60 + m;
+  const { hour, minute } = wallClockParts(iso);
+  return Number(hour) * 60 + Number(minute);
 }
 
 export function datePart(iso: string): string {
-  return iso.split('T')[0];
+  const { year, month, day } = wallClockParts(iso);
+  return `${year}-${month}-${day}`;
 }
 
 export function fromMinutes(date: string, minutes: number): string {
@@ -22,7 +22,8 @@ export function fromMinutes(date: string, minutes: number): string {
 }
 
 export function formatTime(iso: string): string {
-  return iso.split('T')[1]?.slice(0, 5) ?? '';
+  const { hour, minute } = wallClockParts(iso);
+  return `${hour}:${minute}`;
 }
 
 export function formatRange(start: string, end: string): string {
@@ -60,4 +61,26 @@ export function durationLabel(min: number): string {
 /** Two half-open intervals [aStart, aEnd) and [bStart, bEnd) overlap. */
 export function overlaps(aStart: number, aEnd: number, bStart: number, bEnd: number): boolean {
   return aStart < bEnd && bStart < aEnd;
+}
+
+/** API Instants are UTC; display them in the hospital's operating time zone. */
+function wallClockParts(iso: string): { year: string; month: string; day: string; hour: string; minute: string } {
+  const hasExplicitZone = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(iso);
+  if (!hasExplicitZone) {
+    const [date = '', time = '00:00'] = iso.split('T');
+    const [year = '', month = '', day = ''] = date.split('-');
+    const [hour = '00', minute = '00'] = time.split(':');
+    return { year, month, day, hour, minute };
+  }
+
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Istanbul',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date(iso));
+  const value = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? '';
+  return {
+    year: value('year'), month: value('month'), day: value('day'),
+    hour: value('hour'), minute: value('minute'),
+  };
 }

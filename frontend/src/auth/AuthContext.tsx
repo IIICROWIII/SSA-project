@@ -6,7 +6,7 @@ const STORAGE_KEY = 'surgiflow-session';
 
 interface AuthState {
   user: User | null;
-  login: (email: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -28,8 +28,8 @@ function restore(): User | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(restore);
 
-  async function login(email: string) {
-    const result = await api.login(email);
+  async function login(email: string, password: string) {
+    const result = await api.login(email, password);
     session.user = result.user;
     session.token = result.token;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(result)); } catch { /* ignore */ }
@@ -37,6 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   function logout() {
+    void api.logout().catch(() => undefined);
     session.user = null;
     session.token = null;
     try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
@@ -59,6 +60,8 @@ const permissions = {
   cancelCase: ['SURGEON', 'SCHEDULER'],
   schedule: ['SCHEDULER'],
   viewResources: ['SCHEDULER', 'ADMIN'],
+  viewAudit: ['SCHEDULER', 'ADMIN'],
+  manageUsers: ['ADMIN'],
 } satisfies Record<string, Role[]>;
 
 export type Permission = keyof typeof permissions;

@@ -86,6 +86,7 @@ public class SurgeryCaseEntity {
     public Set<String> getRequiredCapabilities() { return Set.copyOf(requiredCapabilities); }
     public CaseStatus getStatus() { return status; }
     public void markScheduled() { this.status = CaseStatus.SCHEDULED; }
+    public void markCancelled() { this.status = CaseStatus.CANCELLED; }
     public long getVersion() { return version; }
     public Instant getCreatedAt() { return createdAt; }
 }

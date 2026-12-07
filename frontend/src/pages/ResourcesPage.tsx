@@ -1,10 +1,13 @@
 import { Chip, ErrorBox, Loading, PageHeader } from '../components/ui';
 import { useResources } from '../utils/useResources';
 
-const roleText = { SURGEON: 'Surgeon', ANESTHESIOLOGIST: 'Anesthesiologist', SCRUB_NURSE: 'Scrub nurse' } as const;
+const roleText = {
+  SURGEON: 'Surgeon', ANESTHESIOLOGIST: 'Anesthesiologist', SCRUB_NURSE: 'Scrub nurse',
+  NURSE: 'Nurse', TECHNICIAN: 'Technician', OTHER: 'Other',
+} as const;
 
 export default function ResourcesPage() {
-  const { data, error, loading, reload } = useResources();
+  const { data, error, loading, reload } = useResources(true);
 
   return (
     <>
